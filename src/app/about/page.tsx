@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Award, HeartPulse, ShieldCheck, Timer, Trophy } from "lucide-react";
+import team from "@/assets/team.jpg";
 import patch from "@/assets/patch.jpg";
 import race from "@/assets/race.jpg";
 import { Closing } from "@/components/Closing";
@@ -64,9 +65,10 @@ export default function About() {
       <section className="band bg-paper" aria-labelledby="capable">
         <div className="wrap">
           <h2 id="capable" className="display rise text-[clamp(52px,9.6vw,172px)] text-blue">You’re capable of more than you think.</h2>
-          <div className="mt-12 grid gap-10 lg:mt-20 lg:grid-cols-12">
-            <h3 className="title t-md lg:col-span-4">What it’s like to train with me</h3>
-            <div className="lead space-y-5 lg:col-span-7 lg:col-start-6">
+          <div className="mt-12 grid items-end gap-x-[5vw] gap-y-10 lg:mt-20 lg:grid-cols-12">
+            <div className="photo relative aspect-[4/5] lg:col-span-6"><Image src={team} alt="Calum with a group of seven people on the gym floor at Elation" fill sizes="(min-width:1024px) 46vw, 100vw" className="object-cover" /></div>
+            <div className="lead space-y-5 lg:col-span-6">
+              <h3 className="title t-lg mb-7">What it’s like to train with me</h3>
               <p>I like to make people realise what they are capable of, because usually people can do a lot more than they think.</p>
               <p>I’ve trained all kinds of people, from athletes to older people, younger adults and children, as well as people with additional needs. I’ve always been able to work with what’s best for each individual.</p>
               <p>That means building your confidence, developing consistency and working towards things you may have thought were beyond you.</p>

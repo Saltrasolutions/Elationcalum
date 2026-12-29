@@ -1,3 +1,5 @@
+import Image from "next/image";
+import portrait from "@/assets/portrait.jpg";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import poster from "@/assets/run-solo.jpg";
@@ -53,9 +55,12 @@ export default function Home() {
       <Goals />
 
       <section className="band bg-paper" aria-labelledby="intro">
-        <div className="wrap">
-          <h2 id="intro" className="title rise max-w-[25ch] text-[clamp(31px,4.7vw,80px)]">I’m Calum, a personal trainer based at {site.gym} in Glasgow. I help people build strength, improve their fitness and <span className="text-blue">discover what they’re truly capable of.</span></h2>
-          <Link href="/about" className="link mt-10 text-lg lg:mt-14">Get to know me<ArrowRight size={19} strokeWidth={1.7} aria-hidden /></Link>
+        <div className="wrap grid items-center gap-x-[6vw] gap-y-10 lg:grid-cols-12">
+          <div className="photo relative aspect-[4/5] lg:col-span-5"><Image src={portrait} alt="Calum McNeill at Elation Fitness Training" fill sizes="(min-width:1024px) 38vw, 100vw" className="object-cover" /></div>
+          <div className="lg:col-span-7">
+            <h2 id="intro" className="title rise text-[clamp(31px,3.9vw,68px)]">I’m Calum, a personal trainer based at {site.gym} in Glasgow. I help people build strength, improve their fitness and <span className="text-blue">discover what they’re truly capable of.</span></h2>
+            <Link href="/about" className="link mt-9 text-lg lg:mt-12">Get to know me<ArrowRight size={19} strokeWidth={1.7} aria-hidden /></Link>
+          </div>
         </div>
       </section>
 

@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 
-export function Brand({ large = false }: { large?: boolean }) {
+export function Brand() {
   return (
     <Link href="/" aria-label="Elationcal, home" className="inline-block leading-none">
-      <span className={`mark block ${large ? "text-[clamp(27px,6.2vw,104px)]" : "text-[17px] sm:text-[19px]"}`}>{site.brand}</span>
-      <span className={`block ${large ? "mt-4 text-sm sm:mt-6 sm:text-lg" : "mt-[7px] text-[10px] sm:text-[11px]"} text-white/75`}>{site.descriptor}</span>
+      <span className="display block text-[31px] !leading-[.8] !tracking-[.015em] sm:text-[36px]">{site.brand}</span>
+      <span className="mt-[7px] block text-[10px] text-white/75 sm:text-[11.5px]">{site.descriptor}</span>
     </Link>
   );
 }

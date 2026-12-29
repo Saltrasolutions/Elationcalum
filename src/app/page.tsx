@@ -1,5 +1,3 @@
-import Image from "next/image";
-import portrait from "@/assets/portrait.jpg";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import poster from "@/assets/run-solo.jpg";
@@ -10,64 +8,48 @@ import { Closing } from "@/components/Closing";
 import { Goals } from "@/components/Goals";
 import { InstagramLink } from "@/components/InstagramLink";
 import { LoopVideo } from "@/components/LoopVideo";
+import { Pillars } from "@/components/Pillars";
+import { Profile } from "@/components/Profile";
 import { Taster } from "@/components/Taster";
 import { Testimonials } from "@/components/Testimonials";
-
-const pillars = [
-  ["Strength", "Get stronger than you were."],
-  ["Endurance", "Keep going for longer."],
-  ["Performance", "Train for the event."],
-  ["Confidence", "See what you can do."],
-];
 
 export default function Home() {
   return (
     <>
-      <section className="on-dark relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-navy text-white">
-        <LoopVideo name="run-solo" poster={poster} eager alt="Calum running on a treadmill" sizes="(min-width:1024px) 60vw, 100vw"
-          className="absolute inset-x-0 top-0 -z-10 h-[70svh] object-[50%_38%] lg:inset-y-0 lg:left-auto lg:h-full lg:w-[58vw] lg:object-[50%_52%]" />
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-navy from-36% via-navy/55 via-54% to-navy/10 to-72% lg:bg-linear-to-r lg:from-42% lg:via-navy/55 lg:via-56% lg:to-transparent lg:to-72%" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[26%] bg-linear-to-t from-navy to-transparent max-lg:hidden" />
-        <div className="wrap pb-10 pt-[44svh] lg:pb-14 lg:pt-32">
-          <div className="hero-in">
-            <h1 className="display d-xl"><span className="block">Build strength.</span><span className="block">Find your limits.</span><span className="block">Go beyond them.</span></h1>
-            <p className="lead mt-6 max-w-[52ch] text-white/85 lg:mt-9">Personal training and performance coaching designed around you. Whether your goal is to get stronger, build muscle, improve your fitness, take on your first HYROX or achieve something you never thought possible, let’s get there together.</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:mt-10">
-              <Link href={BOOK} className="btn btn-blue">Book your free consultation<ArrowRight size={18} aria-hidden /></Link>
-              <Link href="/coaching" className="btn btn-line">Explore coaching</Link>
+      <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-coal">
+        <LoopVideo name="run-solo" poster={poster} eager alt="Calum running on a treadmill" sizes="(min-width:1024px) 76vw, 100vw"
+          className="absolute inset-x-0 top-0 -z-10 h-[82svh] object-[50%_30%] lg:inset-y-0 lg:left-auto lg:-right-[15.5vw] lg:h-full lg:w-[76vw] lg:object-[50%_36%]" />
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-coal from-24% via-coal/50 via-48% to-transparent to-70% lg:from-6% lg:via-coal/30 lg:via-34%" />
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-coal from-37% via-coal/45 via-52% to-transparent to-70% max-lg:hidden" />
+        <div className="wrap pb-8 pt-[46svh] lg:pb-12 lg:pt-32">
+          <h1 className="display text-[15.9vw] lg:text-[min(11.6vw,22svh,215px)]">
+            <span className="line"><span>Build strength.</span></span>{" "}<span className="line"><span>Find your limits.</span></span>{" "}<span className="line"><span>Go beyond them.</span></span>
+          </h1>
+          <div className="hero-in mt-6 grid gap-x-12 gap-y-7 lg:mt-11 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <div className="flex flex-col gap-x-10 gap-y-7 xl:flex-row xl:items-center">
+              <div className="flex shrink-0 flex-col gap-3 sm:flex-row xl:order-2">
+                <Link href={BOOK} className="btn btn-blue">Book your free consultation<ArrowRight size={19} aria-hidden /></Link>
+                <Link href="/coaching" className="btn btn-line max-sm:hidden">Explore coaching</Link>
+              </div>
+              <p className="lead max-w-[34ch] max-xl:-order-1 max-xl:sm:max-w-none">Personal training and performance coaching designed around you.</p>
             </div>
-            <div className="mt-8 flex items-center justify-between lg:mt-20 lg:justify-start lg:gap-14">
-              <p className="flex items-center gap-2.5 text-[15px] text-white/85"><MapPin size={17} strokeWidth={1.6} aria-hidden />Glasgow, {site.gym}</p>
-              <a href="#pillars" className="flex min-h-11 items-center gap-3 text-[15px] text-white/85"><span className="relative block h-9 w-px overflow-hidden bg-white/25"><span className="cue block size-full bg-white" /></span>Scroll</a>
+            <div className="flex items-center justify-between gap-6 lg:pr-16">
+              <p className="flex items-center gap-3 text-[15px] leading-snug"><MapPin size={20} strokeWidth={1.6} className="shrink-0 text-electric" aria-hidden /><span>Glasgow<br /><span className="text-white/75">{site.gym}</span></span></p>
+              <Link href="/coaching" className="link whitespace-nowrap sm:hidden">Explore coaching</Link>
             </div>
           </div>
         </div>
       </section>
-
-      <section id="pillars" className="on-dark bg-navy pb-16 text-white lg:pb-24" aria-label="Coaching philosophy">
-        <ul className="wrap grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 lg:gap-x-10">
-          {pillars.map(([word, text]) => (
-            <li key={word} className="border-t border-white/25 pt-5"><h2 className="title t-md">{word}</h2><p className="mt-1.5 text-white/70 max-sm:text-[15px]">{text}</p></li>
-          ))}
-        </ul>
+      <Pillars />
+      <section className="bg-coal pt-[clamp(84px,11vw,190px)]" aria-label="Coaching with Calum">
+        <p className="wrap say rise"><span className="block max-w-[34ch] lg:ml-[24vw]">Whether your goal is to get stronger, build muscle, improve your fitness, take on your first HYROX or achieve something you never thought possible, let’s get there together.</span></p>
       </section>
-
       <Goals />
-
-      <section className="band bg-paper" aria-labelledby="intro">
-        <div className="wrap grid items-center gap-x-[6vw] gap-y-10 lg:grid-cols-12">
-          <div className="photo relative aspect-[4/5] lg:col-span-5"><Image src={portrait} alt="Calum McNeill at Elation Fitness Training" fill sizes="(min-width:1024px) 38vw, 100vw" className="object-cover" /></div>
-          <div className="lg:col-span-7">
-            <h2 id="intro" className="title rise text-[clamp(31px,3.9vw,68px)]">I’m Calum, a personal trainer based at {site.gym} in Glasgow. I help people build strength, improve their fitness and <span className="text-blue">discover what they’re truly capable of.</span></h2>
-            <Link href="/about" className="link mt-9 text-lg lg:mt-12">Get to know me<ArrowRight size={19} strokeWidth={1.7} aria-hidden /></Link>
-          </div>
-        </div>
-      </section>
-
-      <Taster title="Your first session is on me." text="Not sure if personal training is right for you? Come in, meet Calum and experience a session for yourself." cta="Book your free session" />
+      <Profile />
+      <Taster title="Your first session is on me." text="Not sure if personal training is right for you? Come in, meet Calum and experience a free 45-minute session at Elation." cta="Book your free session" />
       <Testimonials items={testimonials} />
       <InstagramLink />
-      <Closing />
+      <Closing film />
     </>
   );
 }

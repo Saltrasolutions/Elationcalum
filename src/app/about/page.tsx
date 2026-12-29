@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Award, HeartPulse, ShieldCheck, Timer, Trophy } from "lucide-react";
 import team from "@/assets/team.jpg";
 import patch from "@/assets/patch.jpg";
 import race from "@/assets/race.jpg";
@@ -12,78 +11,77 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-const credentials = [
-  { Icon: Award, name: "Level 2 Personal Training" },
-  { Icon: Award, name: "Level 3 Personal Training" },
-  { Icon: ShieldCheck, name: "Public Liability Insurance" },
-  { Icon: HeartPulse, name: "First Aid Certificate" },
-  { Icon: Timer, name: "Well over one year of personal training experience" },
-  { Icon: Trophy, name: "Aspiring HYROX athlete" },
-];
+const credentials = ["Level 2 Personal Training", "Level 3 Personal Training", "Public Liability Insurance", "First Aid Certificate", "Well over one year of personal training experience", "Aspiring HYROX athlete"];
 
 export default function About() {
   return (
     <>
-      <section className="on-dark relative isolate overflow-hidden bg-navy text-white">
-        <div className="wrap grid items-end gap-10 pt-32 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:pt-36">
-          <div className="lg:pb-24">
-            <h1 className="display d-xl">A little about me.</h1>
-            <p className="lead mt-7 max-w-[44ch]">I actually got into training through a class at school called Sports Recreation. We would go into the gym and lift weights, and I remember being one of the weakest in the room.</p>
-            <p className="title t-lg mt-9">I hated it.</p>
-          </div>
-          <div className="photo relative aspect-[4/5]"><Image src={patch} alt="Calum smiling and holding a HYROX Poznań patch" fill preload sizes="(min-width:1024px) 40vw, 100vw" className="object-cover object-[100%_15%]" /></div>
+      <section className="relative isolate overflow-hidden bg-coal lg:min-h-svh">
+        <div className="relative -z-10 h-[78svh] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[58vw]">
+          <Image src={patch} alt="Calum smiling and holding a HYROX Poznań patch" fill preload sizes="(min-width:1024px) 58vw, 100vw" className="object-cover object-[100%_24%] lg:object-[100%_22%]" />
+          <div className="absolute inset-0 bg-linear-to-t from-coal to-transparent to-45% lg:hidden" />
+          <div className="absolute inset-0 bg-linear-to-r from-coal from-8% via-coal/70 via-34% to-transparent to-62% max-lg:hidden" />
+          <div className="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-coal/80 to-transparent" />
+        </div>
+        <div className="wrap -mt-[25vw] flex flex-col justify-end pb-16 lg:mt-0 lg:min-h-svh lg:pb-16 lg:pt-32">
+          <h1 className="display text-[min(27vw,190px)] lg:text-[min(17vw,31svh,310px)]"><span className="line"><span>A little</span></span>{" "}<span className="line"><span>about me.</span></span></h1>
+          <p className="lead hero-in mt-7 max-w-[44ch] lg:mt-10">I actually got into training through a class at school called Sports Recreation. We would go into the gym and lift weights, and I remember being one of the weakest in the room.</p>
         </div>
       </section>
 
-      <section className="band" aria-label="Calum’s story">
-        <div className="wrap grid gap-x-16 gap-y-6 lg:grid-cols-12">
-          <h2 className="title t-lg lg:col-span-5">So I started lifting.</h2>
-          <p className="lead lg:col-span-6 lg:col-start-7 lg:pt-2">When I was around 15 or 16, I started going to the gym and became obsessed with lifting weights. From 16 until around 18 or 19, that’s basically all I did with my spare time.</p>
-        </div>
-        <div className="wrap py-20 lg:py-36">
-          <p className="title rise max-w-[24ch] text-[clamp(33px,5.6vw,96px)]">I’d become really strong, but realised I <span className="text-blue">couldn’t run for the length of myself!</span></p>
-        </div>
-        <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-12">
-          <figure className="lg:order-2 lg:col-span-7">
-            <div className="photo relative aspect-[4/5]"><Image src={race} alt="Calum running a race in the rain, wearing number 959" fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover object-[50%_40%]" /></div>
-            <figcaption className="mt-3 text-[15px] text-mute">Racing in Glasgow, 2026</figcaption>
-          </figure>
-          <div className="flex flex-col justify-between gap-14 lg:col-span-5 lg:pb-9">
-            <div>
-              <h2 className="title t-lg">So I signed up for a half marathon.</h2>
-              <p className="lead mt-6">That’s when I decided to sign up for the Edinburgh Half Marathon. It took me a while to fall in love with running, but now I couldn’t imagine my life without it.</p>
+      <section aria-label="Calum’s story" className="overflow-hidden">
+        <div className="bg-graphite">
+          <div className="wrap py-[clamp(72px,9vw,160px)]">
+            <p className="display slide whitespace-nowrap text-[min(25vw,440px)] font-black !leading-[.76] text-blue">I hated it.</p>
+            <div className="mt-14 grid gap-x-[5vw] gap-y-5 lg:mt-24 lg:grid-cols-12 lg:items-end">
+              <h2 className="display d-xl lg:col-span-7">So I started lifting.</h2>
+              <p className="lead lg:col-span-5">When I was around 15 or 16, I started going to the gym and became obsessed with lifting weights. From 16 until around 18 or 19, that’s basically all I did with my spare time.</p>
             </div>
-            <div>
-              <h2 className="title t-lg">Then I kept going.</h2>
-              <p className="lead mt-6">The half marathon led me into running a full marathon and taking on multiple HYROX events. Now, I couldn’t imagine my life without endurance training.</p>
-              <p className="lead mt-5">That journey completely changed how I view fitness, and it’s a big part of why I love helping other people discover what they’re capable of.</p>
+          </div>
+        </div>
+
+        <div className="relative bg-coal pb-20 lg:pb-36">
+          <div className="grid lg:grid-cols-12">
+            <figure className="lg:col-span-7">
+              <div className="photo drift relative aspect-[4/5] lg:aspect-[7/8]"><Image src={race} alt="Calum running a race in the rain, wearing number 959" fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover object-[50%_38%]" /></div>
+              <figcaption className="mt-3 px-[max(22px,4vw)] text-[15px] text-mute">Racing in Glasgow, 2026</figcaption>
+            </figure>
+            <div className="relative z-10 px-[max(22px,4vw)] pt-14 lg:col-span-5 lg:pl-0 lg:pt-[9vw]">
+              <p className="display d-xl italic lg:-ml-[11vw] lg:text-[clamp(68px,9vw,172px)]">I’d become really strong, but realised I couldn’t run for the length of myself!</p>
+              <div className="lg:pl-[4vw]">
+                <h2 className="display d-md mt-14 text-electric lg:mt-20">So I signed up for a half marathon.</h2>
+                <p className="lead mt-5">That’s when I decided to sign up for the Edinburgh Half Marathon. It took me a while to fall in love with running, but now I couldn’t imagine my life without it.</p>
+              </div>
+            </div>
+          </div>
+          <div className="wrap mt-20 grid gap-x-[5vw] gap-y-8 lg:mt-32 lg:grid-cols-12 lg:items-end">
+            <h2 className="display slide text-[min(26vw,330px)] lg:col-span-7 lg:text-[min(17vw,310px)]">Then I kept going.</h2>
+            <div className="lead space-y-5 lg:col-span-5">
+              <p>The half marathon led me into running a full marathon and taking on multiple HYROX events. Now, I couldn’t imagine my life without endurance training.</p>
+              <p>That journey completely changed how I view fitness, and it’s a big part of why I love helping other people discover what they’re capable of.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="band bg-paper" aria-labelledby="capable">
+      <section className="overflow-hidden bg-blue pt-[clamp(72px,9vw,160px)]" aria-labelledby="capable">
+        <div className="wrap"><h2 id="capable" className="display slide text-[clamp(82px,15.4vw,290px)]">You’re capable of more than you think.</h2></div>
+        <div className="mt-14 lg:mt-20 lg:grid lg:grid-cols-12 lg:items-end">
+          <div className="photo relative aspect-[4/3] lg:order-2 lg:col-span-7"><Image src={team} alt="Calum with a group of seven people on the gym floor at Elation" fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover" /></div>
+          <div className="lead space-y-5 px-[max(22px,4vw)] py-14 lg:col-span-5 lg:py-20">
+            <h3 className="display d-lg mb-8">What it’s like to train with me</h3>
+            <p>I like to make people realise what they are capable of, because usually people can do a lot more than they think.</p>
+            <p>I’ve trained all kinds of people, from athletes to older people, younger adults and children, as well as people with additional needs. I’ve always been able to work with what’s best for each individual.</p>
+            <p>That means building your confidence, developing consistency and working towards things you may have thought were beyond you.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="light bg-pale py-[clamp(72px,9vw,160px)] text-coal" aria-labelledby="credentials">
         <div className="wrap">
-          <h2 id="capable" className="display rise text-[clamp(52px,9.6vw,172px)] text-blue">You’re capable of more than you think.</h2>
-          <div className="mt-12 grid items-end gap-x-[5vw] gap-y-10 lg:mt-20 lg:grid-cols-12">
-            <div className="photo relative aspect-[4/5] lg:col-span-6"><Image src={team} alt="Calum with a group of seven people on the gym floor at Elation" fill sizes="(min-width:1024px) 46vw, 100vw" className="object-cover" /></div>
-            <div className="lead space-y-5 lg:col-span-6">
-              <h3 className="title t-lg mb-7">What it’s like to train with me</h3>
-              <p>I like to make people realise what they are capable of, because usually people can do a lot more than they think.</p>
-              <p>I’ve trained all kinds of people, from athletes to older people, younger adults and children, as well as people with additional needs. I’ve always been able to work with what’s best for each individual.</p>
-              <p>That means building your confidence, developing consistency and working towards things you may have thought were beyond you.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="band" aria-labelledby="credentials">
-        <div className="wrap grid gap-10 lg:grid-cols-12">
-          <h2 id="credentials" className="title t-lg lg:col-span-5">Qualified and insured</h2>
-          <ul className="border-t border-rule lg:col-span-7">
-            {credentials.map(({ Icon, name }) => (
-              <li key={name} className="flex items-center gap-5 border-b border-rule py-5 text-[clamp(18px,1.6vw,22px)] font-medium"><Icon size={24} strokeWidth={1.5} className="shrink-0 text-blue" aria-hidden />{name}</li>
-            ))}
+          <h2 id="credentials" className="lead font-semibold text-blue">Qualified and insured</h2>
+          <ul className="mt-6">
+            {credentials.map((name) => <li key={name} className="display rise border-t border-coal/25 py-[.3em] text-[clamp(42px,6vw,112px)] !leading-[.88] last:border-b">{name}</li>)}
           </ul>
         </div>
       </section>

@@ -2,7 +2,7 @@
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-type Props = { name: "run-solo" | "run-elation" | "run-side"; poster: StaticImageData; alt: string; sizes: string; eager?: boolean; className?: string };
+type Props = { name: "run-solo" | "run-elation" | "run-side" | "stride"; poster: StaticImageData; alt: string; sizes: string; eager?: boolean; className?: string };
 
 /** Silent background footage that starts by itself, with a matching still underneath while it loads.
  *  The tag is written as plain HTML because React leaves `muted` out of server markup, and phones
@@ -20,17 +20,22 @@ export function LoopVideo({ name, poster, alt, sizes, eager = false, className =
   }, [near]);
 
   useEffect(() => {
-    const v = box.current?.querySelector("video");
-    if (!v) return;
+    const el = box.current;
+    const v = el?.querySelector("video");
+    if (!el || !v) return;
+    let seen = true;
     // Browsers can refuse the first attempt (Low Power Mode, a background tab): try again on the next sign of life.
-    const play = () => { if (v.paused) { v.muted = true; v.play().catch(() => {}); } };
+    const play = () => { if (seen && v.paused) { v.muted = true; v.play().catch(() => {}); } };
     play();
+    // Only footage on screen runs, which keeps scrolling smooth and saves battery.
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) play(); else v.pause(); }, { rootMargin: "120px" });
+    io.observe(el);
     const events = ["touchstart", "click", "scroll"] as const;
     const stop = () => events.forEach((x) => window.removeEventListener(x, play));
     events.forEach((x) => window.addEventListener(x, play, { passive: true }));
     v.addEventListener("playing", stop, { once: true });
     document.addEventListener("visibilitychange", play);
-    return () => { stop(); document.removeEventListener("visibilitychange", play); };
+    return () => { stop(); io.disconnect(); document.removeEventListener("visibilitychange", play); };
   }, [near]);
 
   return (

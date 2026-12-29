@@ -13,38 +13,49 @@ export const metadata: Metadata = {
 export default function Prices() {
   return (
     <>
-      <section className="on-dark bg-navy pb-[300px] pt-36 text-white lg:pt-44">
-        <div className="wrap grid items-end gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-          <h1 className="display d-xl">Clear prices. No guesswork.</h1>
-          <p className="lead max-w-[44ch] text-white/90">All coaching options are structured around 4-week payment blocks. Get in touch to discuss which option is best suited to your goals.</p>
+      <section className="overflow-hidden bg-coal pb-16 pt-36 lg:pb-24 lg:pt-48">
+        <div className="wrap grid items-end gap-x-[5vw] gap-y-8 lg:grid-cols-12">
+          <h1 className="display d-max lg:col-span-12"><span className="line"><span>Clear prices.</span></span>{" "}<span className="line"><span className="text-blue">No guesswork.</span></span></h1>
+          <p className="lead hero-in lg:col-span-5 lg:col-start-8">All coaching options are structured around 4-week payment blocks. Get in touch to discuss which option is best suited to your goals.</p>
         </div>
       </section>
-      <section aria-label="Coaching prices" className="-mt-[236px] pb-20 lg:pb-32">
-        <ul className="wrap grid gap-4 md:grid-cols-2 xl:grid-cols-4 xl:gap-0">
-          {services.map((s, i) => (
-            <li key={s.id} className={`flex flex-col p-7 xl:px-7 xl:py-9 ${i === 0 ? "on-dark bg-blue text-white" : "border border-rule bg-white xl:border-l-0"}`}>
-              <h2 className="title text-[22px]">{s.name}</h2>
-              <p className="title mt-8 text-[clamp(60px,5vw,80px)] !leading-[.9]">{s.price}</p>
-              <p className="mt-4 min-h-[3.2em]"><span className="font-medium">{s.unit && <>{s.unit}<br /></>}</span><span className={i ? "text-mute" : "text-white/85"}>Paid in 4-week blocks</span></p>
-              <ul className={`mt-6 flex-1 border-t text-[16px] leading-snug ${i ? "border-rule" : "border-white/40"}`}>
-                {s.includes.map((x) => <li key={x} className={`flex gap-2.5 border-b py-3 ${i ? "border-rule" : "border-white/25"}`}><Check size={18} strokeWidth={1.8} className={`mt-0.5 shrink-0 ${i ? "text-blue" : ""}`} aria-hidden />{x}</li>)}
-              </ul>
-              <Link href={enquire(s.id)} aria-label={`Enquire about ${s.name}`} className={`btn mt-8 ${i ? "btn-blue" : "btn-white"}`}>Enquire<ArrowRight size={20} aria-hidden /></Link>
+
+      <section aria-label="Coaching prices" className="light bg-pale text-coal">
+        <ul>
+          {services.map((s) => (
+            <li key={s.id} className="border-b border-coal/20">
+              <div className="wrap grid gap-x-[3vw] gap-y-7 py-12 lg:grid-cols-12 lg:items-center lg:py-14">
+                <div className="flex items-end justify-between gap-5 lg:contents">
+                  <p className="display text-[clamp(112px,15vw,270px)] font-black !leading-[.74] lg:col-span-4">{s.price}</p>
+                  <p className="text-right leading-snug lg:hidden">{s.unit && <span className="block font-semibold">{s.unit}</span>}Paid in 4-week blocks</p>
+                </div>
+                <div className="lg:col-span-4">
+                  <h2 className="display d-lg lg:text-[clamp(54px,5vw,92px)]">{s.name}</h2>
+                  <p className="mt-3 text-coal/80">{s.line}</p>
+                  <p className="mt-5 max-lg:hidden">{s.unit && <><span className="font-semibold">{s.unit}</span><br /></>}Paid in 4-week blocks</p>
+                </div>
+                <div className="lg:col-span-4">
+                  <ul className="space-y-2 leading-snug">{s.includes.map((x) => <li key={x} className="flex gap-3"><Check size={20} strokeWidth={2.2} className="mt-px shrink-0 text-blue" aria-hidden />{x}</li>)}</ul>
+                  <Link href={enquire(s.id)} aria-label={`Enquire about ${s.name}`} className="btn btn-blue mt-7 max-sm:w-full">Enquire<ArrowRight size={19} aria-hidden /></Link>
+                </div>
+              </div>
             </li>
           ))}
         </ul>
-        <div className="wrap mt-8 flex flex-wrap items-center gap-x-4">
+        <div className="wrap flex flex-wrap items-center gap-x-4 py-8">
           <p>Interested in classes, bootcamps or sports-specific training?</p>
-          <Link href="/contact#enquire" className="link text-blue">Ask Calum for details</Link>
+          <Link href="/contact#enquire" className="link">Ask Calum for details</Link>
         </div>
       </section>
+
       <Taster title="Try a session first." text="Experience coaching with Calum before committing to a package." cta="Claim your free taster" />
-      <section id="cancellation" className="py-20 lg:py-28" aria-labelledby="cancel-h">
-        <div className="wrap grid gap-8 lg:grid-cols-12">
-          <h2 id="cancel-h" className="title t-md lg:col-span-4">Cancellation policy</h2>
-          <dl className="grid gap-8 sm:grid-cols-2 lg:col-span-8">
-            <div className="border-t border-ink/30 pt-5"><dt className="font-semibold">The day before</dt><dd className="mt-2 text-mute">Sessions cancelled the day before won’t be charged. Your session is banked and can be rearranged for another day.</dd></div>
-            <div className="border-t border-ink/30 pt-5"><dt className="font-semibold">On the day</dt><dd className="mt-2 text-mute">Sessions cancelled on the day they are scheduled will be charged.</dd></div>
+
+      <section id="cancellation" className="scroll-mt-20 bg-graphite py-20 lg:py-32" aria-labelledby="cancel-h">
+        <div className="wrap grid gap-x-[5vw] gap-y-10 lg:grid-cols-12">
+          <h2 id="cancel-h" className="display d-lg lg:col-span-5">Cancellation policy</h2>
+          <dl className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
+            <div className="border-t border-line pt-5"><dt className="display d-md">The day before</dt><dd className="mt-4 text-mute">Sessions cancelled the day before won’t be charged. Your session is banked and can be rearranged for another day.</dd></div>
+            <div className="border-t border-line pt-5"><dt className="display d-md">On the day</dt><dd className="mt-4 text-mute">Sessions cancelled on the day they are scheduled will be charged.</dd></div>
           </dl>
         </div>
       </section>

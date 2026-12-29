@@ -55,12 +55,12 @@ export function EnquiryForm({ delivers }: { delivers: boolean }) {
       failed: ["That didn’t send.", "Something went wrong and Calum hasn’t received your enquiry. Your answers are safe: send them by WhatsApp or email instead."],
     }[state];
     return (
-      <div ref={panel} tabIndex={-1} role={state === "failed" ? "alert" : "status"} className="mt-8 border-t border-blue pt-8 outline-none">
-        <p className="title t-lg text-blue">{copy[0]}</p>
+      <div ref={panel} tabIndex={-1} role={state === "failed" ? "alert" : "status"} className="mt-8 border-t-4 border-blue pt-8 outline-none">
+        <p className="display d-lg">{copy[0]}</p>
         <p className="lead mt-5 max-w-[46ch]">{copy[1]}</p>
         {state !== "sent" && (
           <>
-            <p className="mt-8 whitespace-pre-wrap break-words bg-paper p-6 text-base">{message}</p>
+            <p className="mt-8 whitespace-pre-wrap break-words bg-steel p-6 text-base">{message}</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <a className="btn btn-blue" href={whatsapp(message)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />Send on WhatsApp</a>
               <a className="btn btn-line" href={`mailto:${site.email}?subject=${encodeURIComponent("Free consultation enquiry")}&body=${encodeURIComponent(message.replace(/\n/g, "\r\n"))}`}>Send by email</a>
@@ -73,7 +73,7 @@ export function EnquiryForm({ delivers }: { delivers: boolean }) {
   }
 
   const props = (k: keyof Enquiry) => ({ id: `f-${k}`, name: k, "aria-invalid": errors[k] ? true : undefined, "aria-describedby": errors[k] ? `e-${k}` : undefined });
-  const err = (k: keyof Enquiry) => errors[k] && <p id={`e-${k}`} className="mt-2 text-[15px] font-semibold text-[#b3161b]">{errors[k]}</p>;
+  const err = (k: keyof Enquiry) => errors[k] && <p id={`e-${k}`} className="mt-2 text-[15px] font-semibold text-[#ff8a8a]">{errors[k]}</p>;
   const label = (k: keyof Enquiry, t: string) => <label htmlFor={`f-${k}`} className="block text-[15px] font-medium text-mute">{t}</label>;
   const pick = (k: "coaching" | "experience", opts: { id: string; name: string }[]) => (
     <select {...props(k)} required value={v[k]} onChange={(e) => set(k, e.target.value)} className="field">
@@ -92,7 +92,7 @@ export function EnquiryForm({ delivers }: { delivers: boolean }) {
       <div className="sm:col-span-2">{label("extra", "Additional information (optional)")}<textarea {...props("extra")} rows={2} value={v.extra} onChange={(e) => set("extra", e.target.value)} className="field" />{err("extra")}</div>
       <div className="absolute -left-[9999px]" aria-hidden="true"><label>Leave this empty<input ref={trap} name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <div className="sm:col-span-2">
-        <label className="flex cursor-pointer items-start gap-3.5"><input {...props("consent")} type="checkbox" required checked={v.consent} onChange={(e) => set("consent", e.target.checked)} className="mt-0.5 size-6 shrink-0 accent-blue" />
+        <label className="flex cursor-pointer items-start gap-3.5"><input {...props("consent")} type="checkbox" required checked={v.consent} onChange={(e) => set("consent", e.target.checked)} className="mt-0.5 size-6 shrink-0 accent-electric" />
           <span>I agree to Calum using these details to reply to my enquiry.</span></label>{err("consent")}
       </div>
       <button type="submit" disabled={state === "sending"} className="btn btn-blue disabled:opacity-60 sm:col-span-2">

@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Instrument_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import "./globals.css";
 import { site, instagramUrl } from "@/content/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { QuickContact } from "@/components/QuickContact";
 
-const instrument = Instrument_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-instrument", display: "swap" });
+const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const condensed = Sofia_Sans_Extra_Condensed({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-condensed", display: "swap" });
 
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const base = host ? `https://${host}` : "http://localhost:3000";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "en_GB", siteName: "Elationcal", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Calum McNeill running, beside the Elationcal name" }] },
   twitter: { card: "summary_large_image" },
 };
-export const viewport: Viewport = { themeColor: "#0e1521", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#0a0b0d", viewportFit: "cover" };
 
 const business = {
   "@context": "https://schema.org", "@type": "LocalBusiness", name: "elationcal", description, url: base,
@@ -32,7 +33,7 @@ const business = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={instrument.variable} data-scroll-behavior="smooth">
+    <html lang="en-GB" className={`${body.variable} ${condensed.variable}`} data-scroll-behavior="smooth">
       <body>
         <a href="#main" className="btn btn-white fixed left-4 top-3 z-[70] -translate-y-24 focus:translate-y-0">Skip to content</a>
         <Header />

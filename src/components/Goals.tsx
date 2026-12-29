@@ -31,21 +31,15 @@ export function Goals() {
         </div>
       </article>
 
-      {/* HYROX: the word at stadium scale, with the race in front of it. */}
-      <article className="relative mt-24 bg-graphite pb-20 pt-16 lg:mt-32 lg:pb-[13vw] lg:pt-24">
-        <div className="wrap relative">
-          <h3 className="display">
-            <span className="rise block whitespace-nowrap text-[min(37.6vw,670px)] font-black !leading-[.76] text-blue">HYROX</span>
-            <span className="d-lg relative z-10 mt-[.5em] block max-w-[5em] max-lg:hidden">and sports performance</span>
-          </h3>
-          <p className="lead mt-6 max-w-[34ch] text-mute max-lg:hidden">Prepare for HYROX competitions and improve your athletic performance.</p>
-          <div className="photo drift relative z-0 -mt-[7vw] ml-auto aspect-[4/5] w-[86%] lg:absolute lg:right-[4vw] lg:top-[min(20.5vw,370px)] lg:mt-0 lg:aspect-[5/4] lg:w-[51vw] lg:max-w-[900px]">
-            <Image src={row} alt="Calum on the rowing machine at a HYROX event" fill sizes="(min-width:1024px) 51vw, 86vw" className="object-cover object-[30%_62%]" />
-          </div>
-          <div className="lg:hidden">
-            <p className="display d-lg mt-7" aria-hidden="true">and sports performance</p><span className="sr-only">and sports performance</span>
-            <p className="lead mt-5 max-w-[34ch] text-mute">Prepare for HYROX competitions and improve your athletic performance.</p>
-          </div>
+      {/* HYROX: the same treatment as strength, mirrored on wide screens. */}
+      <article className="relative mt-20 pb-20 lg:mt-32 lg:pb-[13vw]">
+        <div className="photo drift relative aspect-[4/5] sm:aspect-square lg:ml-auto lg:aspect-auto lg:h-[68vw] lg:max-h-[1300px] lg:w-[76vw]">
+          <Image src={row} alt="Calum on the rowing machine at a HYROX event" fill sizes="(min-width:1024px) 76vw, 100vw" className="object-cover object-[50%_100%] sm:object-[50%_72%] lg:object-[50%_52%]" />
+          <span className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-coal/80 to-transparent" />
+        </div>
+        <div className="wrap relative -mt-[13vw] lg:absolute lg:inset-x-0 lg:bottom-[6vw] lg:mt-0">
+          <h3 className="display"><span className="block text-[25vw] lg:text-[min(17.6vw,330px)] font-black !leading-[.78]">HYROX</span> <span className="d-lg mt-[.16em] block">and sports performance</span></h3>
+          <p className="lead mt-6 max-w-[36ch] text-mute">Prepare for HYROX competitions and improve your athletic performance.</p>
         </div>
       </article>
 

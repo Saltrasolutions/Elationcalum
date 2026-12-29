@@ -10,7 +10,7 @@ export const site = {
   gym: "Elation Gym Glasgow",
   address: ["419 Balmore Road", "Parkhouse Business Park", "Glasgow", "G22 6NU"],
   /** Set to Calum's username, without the @, to switch on every Instagram link. */
-  instagram: null as string | null,
+  instagram: "elationcal" as string | null,
   /** Set to true when the site launches, so search engines may list it. */
   searchable: false,
 };

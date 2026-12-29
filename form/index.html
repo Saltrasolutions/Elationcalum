@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Calum's website form</title>
+<meta name="claude:search" content="A questionnaire for a personal trainer who is having a website built. They answer eight short sections on services, prices, story, clients, look and practical details, then copy the finished answers to send back. A yellow header shows a barbell that gains a plate for each finished section. Also known as a website brief, client intake or onboarding form.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400..700;112,800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1b1e);--ink:light-dark(#17171a,#f3f2ef);--mute:light-dark(#5a5a61,#b4b3b0);--line:light-dark(#85858d,#7c7c84);--rule:light-dark(#dcdce0,#3a3a40);--field:light-dark(#fff,#26262a);--sun:light-dark(#ffcb1f,#f0b90f);--red:light-dark(#d0211c,#ff7a70);--on:light-dark(#fff,#1b1b1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+header,main,footer{padding-inline:max(5vw,16px)}
+header{background:var(--sun);color:#17171a;padding-block:clamp(28px,5vw,56px) 28px}
+.in{max-width:1000px;margin:auto}
+h1,h2{font-weight:800;font-stretch:112%;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:clamp(25px,3.4vw,32px)}
+header p{max-width:60ch;margin:14px 0 0;font-size:17px}
+.bar{display:flex;align-items:center;justify-content:center;gap:3px;position:relative;height:210px;margin-top:20px}
+.bar::before{content:"";position:absolute;inset:calc(50% - 6px) 0;height:12px;border-radius:6px;background:linear-gradient(#f4f4f5,#8c8c94)}
+.bar i{flex:0 1 200px}
+.bar a{position:relative;flex:0 1 52px;display:grid;place-items:center;writing-mode:vertical-rl;border:2px dashed #17171a;border-radius:8px;background:var(--sun);color:#17171a;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+.bar a.done{border:2px solid #17171a;background:var(--c);color:#fff;box-shadow:inset -7px 0 #0003,inset 3px 0 #fff5}
+#prog{text-align:center;font-weight:700;margin:12px auto 0}
+:focus-visible{outline:3px solid light-dark(#1546d6,#8fb0ff);outline-offset:3px}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;padding-block:44px;border-bottom:1px solid var(--rule);scroll-margin-top:8px}
+section>div:first-child p{color:var(--mute);margin:10px 0 0}
+.qs{display:grid;gap:28px}
+fieldset{border:0;margin:0;padding:0}
+.q>label,legend{display:block;font-weight:700;padding:0;margin-bottom:6px}
+.q em{font-style:normal;font-weight:600;font-size:14px;color:var(--red);margin-left:6px}
+.hint{display:block;color:var(--mute);font-size:15px;margin:-2px 0 8px}
+input:not([type=checkbox],[type=radio]),textarea{width:100%;font:inherit;color:inherit;background:var(--field);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:46px}
+textarea{resize:vertical;min-height:104px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:8px;padding:8px 14px 8px 11px;min-height:44px;cursor:pointer;background:var(--field)}
+.chips input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--red)}
+.chips label:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--rule)}
+.row label{font-size:14px;font-weight:600}.row .w{grid-column:1/-1}
+button{font:inherit;font-weight:700;min-height:46px;padding:10px 20px;border-radius:8px;border:1.5px solid var(--ink);background:none;color:inherit;cursor:pointer}
+button.go{background:var(--red);border-color:var(--red);color:var(--on);font-size:18px;padding:13px 28px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+footer{padding-block:48px 64px}
+footer p{max-width:62ch}
+#miss a{color:inherit;font-weight:600}
+#miss li{margin:5px 0}
+#out{height:240px;margin-top:20px;font-size:15px}
+@media(max-width:720px){section{grid-template-columns:minmax(0,1fr);padding-block:34px}.bar{height:180px}.bar i{flex-basis:14px}.bar a{font-size:14px}.row{grid-template-columns:1fr 1fr}.row label:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="in">
+<h1>Calum, tell us about your PT website</h1>
+<p>Rough notes are fine, and you can skip anything you're unsure about. Your answers save in this browser as you go, so you can stop and come back on the same device.</p>
+<nav class="bar" id="bar" aria-label="Form sections"></nav>
+<p id="prog" role="status"></p>
+</div></header>
+<main><form class="in" id="form" autocomplete="on"></form></main>
+<footer><div class="in">
+<h2>Send your answers back</h2>
+<p>Copy your answers, then paste them into a message or email to the person who sent you this form. Nothing is sent automatically. Send your logo and photos along with it.</p>
+<div id="miss"></div>
+<div class="acts"><button class="go" id="copy" type="button">Copy my answers</button><button id="clear" type="button">Clear the form</button>
+<span id="sure" class="acts" hidden>Delete every answer? <button id="yes" type="button">Yes, delete</button><button id="no" type="button">Keep them</button></span></div>
+<p id="msg" role="status"></p>
+<label for="out" id="outl" hidden>Your answers</label>
+<textarea id="out" readonly hidden></textarea>
+</div></footer>
+<script>{
+// Question: [id, type, label, {hint, o: options, must}]. Types: t text, a long text, r pick one, c pick any, rows packages
+const S=[
+['you','You','About you','The basics, and how clients should reach you.',[
+ ['name','t','Your full name',{must:1}],
+ ['biz','t','Business name',{must:1,hint:"The name to show on the site. If you haven't settled on one, say so and list any ideas."}],
+ ['area','t','Town or area you cover',{must:1}],
+ ['contact','a','Phone number and email to show on the site',{must:1,hint:'Only give details you are happy to make public.'}],
+ ['reach','c','How should clients contact you?',{o:['Phone call','WhatsApp','Text','Email','Form on the site','Instagram message']}],
+ ['social','a','Links to your social media',{hint:'Instagram, Facebook, TikTok, YouTube: whichever you use.'}]]],
+['goal','Goal','What the site is for','This decides what the whole site points people towards.',[
+ ['action','r','What is the main thing a visitor should do?',{must:1,o:['Book a free consultation','Book and pay for a session','Send me an enquiry','Call or message me','Sign up for online coaching']}],
+ ['who','a','Who are your ideal clients?',{must:1,hint:'For example: beginners, busy parents, over-50s, women only, runners, people getting ready for an event.'}],
+ ['problem','a','What do they usually come to you for help with?'],
+ ['diff','a','Why should they choose you over another PT?']]],
+['services','Services','Services and prices','List what you sell now. It can be changed later.',[
+ ['types','c','What do you offer?',{must:1,o:['1-to-1 training','Pairs training','Small groups','Classes or bootcamps','Online coaching','Training plans','Nutrition support','Sports-specific training','Rehab or injury support','Pre and postnatal']}],
+ ['where','c','Where do you train people?',{o:['At a gym','My own studio',"At the client's home",'Outdoors','Online']}],
+ ['place','a','Name and address of the gym or location',{hint:"Leave out any address you don't want public."}],
+ ['packs','rows','Your sessions and packages'],
+ ['prices','r','Show prices on the site?',{o:['Yes, all prices','Only "from" prices','No, ask people to get in touch','Not sure']}],
+ ['free','t','Do you offer a free consultation or taster?',{hint:'If so, how long is it and what happens?'}],
+ ['hours','a','Days and times you are available']]],
+['story','Story','Your story','People choose a trainer they feel they know. Write it how you would say it.',[
+ ['why','a','How did you get into training, and why do you do it?',{must:1}],
+ ['style','a','What is it like to train with you?'],
+ ['years','t','How long have you been a PT?'],
+ ['quals','a','Qualifications and certificates',{hint:'Include the level and awarding body if you know them.'}],
+ ['cover','c','Which of these do you currently have?',{o:['Public liability insurance','First aid certificate','Background check','Professional register membership']}],
+ ['fun','a','Anything personal to share?',{hint:'Sports, competitions, hobbies, your own fitness journey.'}]]],
+['proof','Results','Client results','Only include people who have agreed to be on your website.',[
+ ['has','c','What do you have ready?',{must:1,o:['Written testimonials','Google or Facebook reviews','Before and after photos','Video testimonials','Nothing yet']}],
+ ['quotes','a','Paste your best testimonials',{hint:'Use their exact words, with the name they are happy to show.'}],
+ ['reviews','t','Link to your online reviews'],
+ ['perm','r','Do you have permission to use these?',{o:['Yes, from everyone','From some people','Not yet','Not applicable']}]]],
+['look','Look','How it should look','Go with your gut here.',[
+ ['feel','c','How should the site feel?',{must:1,hint:'Pick two or three.',o:['Bold and energetic','Clean and simple','Friendly and welcoming','Premium','Tough and gritty','Calm and healthy','Fun']}],
+ ['colours','t','Colours you want, and any you hate'],
+ ['logo','r','Do you have a logo?',{o:['Yes, I will send it','Yes, but I want a new one','No, I need one','No, just use my name']}],
+ ['photos','c','Which photos can you send?',{o:['Photo of me','Me training clients','My gym or studio','Video clips','None yet']}],
+ ['like','a','Websites you like',{hint:"Paste links and say what you like about each. They don't have to be PT sites."}],
+ ['dislike','a','Anything you do not want?']]],
+['site','Pages','Pages and features','Tick what would be useful to you.',[
+ ['pages','c','Which pages or sections do you want?',{must:1,o:['Home','About me','Services','Prices','Results and testimonials','Common questions','Timetable','Blog','Photo gallery','Contact']}],
+ ['features','c','Which features do you want?',{o:['Online booking','Online payment','Contact form','WhatsApp button','Newsletter sign-up','Instagram feed','Map','Client login']}],
+ ['tools','a','Booking, payment or coaching apps you already use',{hint:'Names or public links only, such as Calendly or Stripe. Never put passwords here.'}],
+ ['faq','a','Questions new clients always ask, and your answers'],
+ ['policy','a','Your cancellation and refund rules']]],
+['setup','Set-up','Set-up and timing','The last few practical bits.',[
+ ['domain','t','Do you own a web address?',{hint:"If yes, write it and who it's registered with. If no, list a few you would like."}],
+ ['old','t','Link to your current website, if you have one'],
+ ['when','t','When would you like the site live?',{must:1,hint:'Mention any date it has to be ready for.'}],
+ ['edit','r','Who will update the site afterwards?',{o:['I want to do it myself','I want someone to do it for me','A bit of both','Not sure']}],
+ ['else','a','Anything else we should know?']]]];
+const KEY='pt-website-form',$=i=>document.getElementById(i),P=[['name','Name'],['price','Price'],['time','Length'],['what',"What's included"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+let st={};
+const rows=()=>Array.isArray(st.packs)&&st.packs.length?st.packs:[{},{}];
+const rowsHtml=()=>rows().map((r,i)=>`<div class="row">${P.map(([k,l])=>`<label class="${k=='what'?'w':''}">${l}<input id="packs-${i}-${k}" data-i="${i}" data-k="${k}" value="${esc(r[k]||'')}"></label>`).join('')}</div>`).join('');
+const q=([id,t,l,x={}])=>{
+ const must=x.must?'<em>Needed</em>':'',h=x.hint?`<span class="hint" id="${id}-h">${x.hint}</span>`:'',d=x.hint?` aria-describedby="${id}-h"`:'';
+ if(t=='t'||t=='a')return `<div class="q" id="q-${id}"><label for="${id}">${l}${must}</label>${h}${t=='t'?`<input id="${id}" name="${id}"${d}>`:`<textarea id="${id}" name="${id}"${d}></textarea>`}</div>`;
+ if(t=='rows')return `<fieldset class="q" id="q-${id}"><legend>${l}</legend><div id="packs"></div><button type="button" id="add">Add another</button></fieldset>`;
+ return `<fieldset class="q" id="q-${id}"${d}><legend>${l}${must}</legend>${h}<div class="chips">${x.o.map((o,i)=>`<label><input type="${t=='r'?'radio':'checkbox'}" name="${id}" id="${id}-${i}" value="${esc(o)}">${o}</label>`).join('')}</div>${t=='c'?`<input id="${id}Other" name="${id}Other" aria-label="Other: ${esc(l)}" placeholder="Anything else" style="margin-top:10px">`:''}</fieldset>`};
+$('form').innerHTML=S.map(([id,,h,p,qs])=>`<section id="${id}"><div><h2>${h}</h2><p>${p}</p></div><div class="qs">${qs.map(q).join('')}</div></section>`).join('');
+const C=['#08703a','#26262b','#1546d6','#c81e19'],H=[52,66,82,96];
+$('bar').innerHTML=S.map(([id,s],i)=>{const n=i<4?i:7-i;return(i==4?'<i></i>':'')+`<a href="#${id}" id="p-${id}" style="--c:${C[n]};height:${H[n]}%">${s}</a>`}).join('');
+const ans=([id,t])=>{
+ if(t=='rows')return rows().filter(r=>P.some(([k])=>(r[k]||'').trim())).map(r=>'- '+P.filter(([k])=>(r[k]||'').trim()).map(([k,l])=>`${l}: ${r[k].trim()}`).join('; ')).join('\n');
+ if(t=='c')return [...(st[id]||[]),(st[id+'Other']||'').trim()].filter(Boolean).join(', ');
+ return (st[id]||'').trim()};
+const missing=()=>S.flatMap(s=>s[4].filter(x=>x[3]?.must&&!ans(x)));
+const draw=()=>{
+ let n=0;for(const s of S){const ok=s[4].every(x=>!x[3]?.must||ans(x));n+=ok;const a=$('p-'+s[0]);a.classList.toggle('done',ok);a.setAttribute('aria-label',`${s[2]}, ${ok?'done':'not done yet'}`)}
+ $('prog').textContent=n==8?'All 8 plates loaded. You can send your answers.':`${n} of 8 plates loaded. Answer the questions marked "Needed" to load each one.`;
+ const m=missing();$('miss').innerHTML=m.length?`<p>Still to answer, if you can:</p><ul>${m.map(x=>`<li><a href="#q-${x[0]}">${x[2]}</a></li>`).join('')}</ul>`:''};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const fill=()=>{
+ for(const e of $('form').querySelectorAll('[name]'))if(/radio|checkbox/.test(e.type))e.checked=e.type=='radio'?st[e.name]===e.value:(st[e.name]||[]).includes(e.value);else e.value=st[e.name]||'';
+ $('packs').innerHTML=rowsHtml();draw()};
+const text=()=>`# Website brief: ${ans(['biz','t'])||ans(['name','t'])||'personal trainer'}\n\nAnswers from the client for building a personal trainer website. Do not invent facts for anything marked "Not answered".\n`+S.map(s=>`\n## ${s[2]}\n`+s[4].map(x=>`\n**${x[2]}**\n${ans(x)||'Not answered'}\n`).join('')).join('');
+const stale=()=>{$('out').hidden=$('outl').hidden=true;$('msg').textContent=''};
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('form').addEventListener('input',({target:e})=>{
+ if(e.dataset.k){st.packs=rows().map(r=>({...r}));st.packs[e.dataset.i][e.dataset.k]=e.value}
+ else if(e.type=='checkbox')st[e.name]=[...document.getElementsByName(e.name)].filter(x=>x.checked).map(x=>x.value);
+ else st[e.name]=e.value;
+ save();draw();stale()});
+$('add').onclick=()=>{st.packs=[...rows(),{}];save();$('packs').innerHTML=rowsHtml();$(`packs-${st.packs.length-1}-name`).focus()};
+$('copy').onclick=async()=>{
+ const o=$('out');o.value=text();o.hidden=$('outl').hidden=false;
+ try{await navigator.clipboard.writeText(o.value);$('msg').textContent='Copied. Now paste it into a message or email and send it.'}
+ catch{o.focus();o.select();$('msg').textContent="Your browser didn't allow copying. Select all the text below and copy it yourself."}};
+$('clear').onclick=()=>{$('sure').hidden=false;$('no').focus()};
+$('no').onclick=()=>{$('sure').hidden=true;$('clear').focus()};
+$('yes').onclick=()=>{st={};save();fill();stale();$('sure').hidden=true;$('msg').textContent='The form is empty again.';$('clear').focus()};
+try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+fill();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
+const boot=d=>{if(d?.st){st=d.st;save();fill()}};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>

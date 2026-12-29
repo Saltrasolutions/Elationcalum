@@ -8,7 +8,7 @@ export function Taster({ title, text, cta }: { title: string; text: string; cta:
   return (
     <section className="overflow-hidden bg-blue py-[clamp(72px,8.5vw,150px)]" aria-label="Free taster session">
       <div className="wrap">
-        <h2 className="display slide text-[clamp(82px,14.6vw,276px)]">{title}</h2>
+        <h2 className="display rise text-[clamp(82px,14.6vw,276px)]">{title}</h2>
         <div className="mt-12 grid gap-x-[5vw] gap-y-10 lg:mt-20 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-5">
             <p className="say">{text}</p>

@@ -14,7 +14,7 @@ export function Goals() {
   return (
     <section aria-labelledby="goals" className="overflow-hidden bg-coal">
       <div className="wrap pb-14 pt-[clamp(84px,11vw,190px)] lg:pb-24">
-        <h2 id="goals" className="display d-xl slide max-w-[6.6em]">What are you working towards?</h2>
+        <h2 id="goals" className="display d-xl rise max-w-[6.6em]">What are you working towards?</h2>
       </div>
 
       {/* Strength: heavy, left-loaded, the type leaning on the rope. */}
@@ -35,7 +35,7 @@ export function Goals() {
       <article className="relative mt-24 bg-graphite pb-20 pt-16 lg:mt-32 lg:pb-[13vw] lg:pt-24">
         <div className="wrap relative">
           <h3 className="display">
-            <span className="slide block whitespace-nowrap text-[min(37.6vw,670px)] font-black !leading-[.76] text-blue [--from:6vw]">HYROX</span>
+            <span className="rise block whitespace-nowrap text-[min(37.6vw,670px)] font-black !leading-[.76] text-blue">HYROX</span>
             <span className="d-lg relative z-10 mt-[.5em] block max-w-[5em] max-lg:hidden">and sports performance</span>
           </h3>
           <p className="lead mt-6 max-w-[34ch] text-mute max-lg:hidden">Prepare for HYROX competitions and improve your athletic performance.</p>
@@ -54,7 +54,7 @@ export function Goals() {
         <LoopVideo name="run-elation" poster={poster} alt="Calum running on a treadmill at Elation Fitness Training" sizes="100vw" className="absolute inset-0 -z-10 object-[50%_30%]" />
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-coal from-4% via-coal/45 via-45% to-transparent to-75%" />
         <div className="wrap grid items-end gap-x-10 gap-y-6 pb-14 lg:grid-cols-12 lg:pb-20">
-          <h3 className="display italic lg:col-span-8"><span className="slide block text-[clamp(104px,24vw,450px)] !leading-[.76] [--from:-14vw]">Running</span> <span className="d-lg mt-[.2em] block">and endurance</span></h3>
+          <h3 className="display italic lg:col-span-8"><span className="rise block text-[clamp(104px,24vw,450px)] !leading-[.76]">Running</span> <span className="d-lg mt-[.2em] block">and endurance</span></h3>
           <p className="lead max-w-[36ch] lg:col-span-4 lg:pb-2">Build your running ability and prepare for marathons, half marathons and other endurance events.</p>
         </div>
       </article>

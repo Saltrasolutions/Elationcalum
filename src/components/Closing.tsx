@@ -16,7 +16,7 @@ export function Closing({ title = "Your next chapter starts here.", text = "What
         </>
       )}
       <div className={`wrap ${film ? "py-16 lg:py-24" : ""}`}>
-        <h2 className="display d-xl slide max-w-[7.2em]">{title}</h2>
+        <h2 className="display d-xl rise max-w-[7.2em]">{title}</h2>
         <div className="mt-9 flex flex-col items-start gap-8 lg:mt-14 lg:flex-row lg:items-center lg:gap-14">
           <Link href={BOOK} className="btn btn-blue max-sm:w-full lg:order-2">Book your free consultation<ArrowRight size={19} aria-hidden /></Link>
           <p className="lead max-w-[36ch] max-lg:-order-1">{text}</p>

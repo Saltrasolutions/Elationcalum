@@ -83,15 +83,13 @@
   .hero-in { animation: rise .9s .45s var(--ease-out) backwards; }
   .page-in { animation: fade .5s ease-out; }
   @supports (animation-timeline: view()) {
-    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 5% entry 75%; }
-    .slide { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
     .drift > img, .drift > div { animation: drift linear both; animation-timeline: view(); }
     .pillar .word { animation: light linear both; animation-timeline: view(); animation-range: entry 40% cover 38%; }
   }
 }
 @keyframes line { from { transform: translateY(108%); } }
 @keyframes rise { from { opacity: 0; transform: translateY(34px); } }
-@keyframes slide { from { transform: translateX(var(--from, -7vw)); } }
 @keyframes drift { from { transform: translateY(-5%) scale(1.12); } to { transform: translateY(5%) scale(1.12); } }
 @keyframes light { from { color: #4a4f59; } to { color: #fff; } }
 @keyframes fade { from { opacity: 0; } }

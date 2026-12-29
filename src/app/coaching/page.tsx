@@ -40,7 +40,7 @@ export default function Coaching() {
         return (
           <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className={`scroll-mt-[132px] overflow-hidden ${looks[i]}`}>
             <div className="wrap py-[clamp(72px,9vw,160px)]">
-              <h2 id={`${s.id}-h`} className={`display d-max slide ${i % 2 ? "lg:text-right [--from:7vw]" : ""}`}><span className="whitespace-nowrap">{s.name.split(" ")[0]}</span> {s.name.split(" ").slice(1).join(" ")}</h2>
+              <h2 id={`${s.id}-h`} className={`display d-max rise ${i % 2 ? "lg:text-right" : ""}`}><span className="whitespace-nowrap">{s.name.split(" ")[0]}</span> {s.name.split(" ").slice(1).join(" ")}</h2>
               <div className="mt-10 grid gap-x-[5vw] gap-y-10 lg:mt-16 lg:grid-cols-12">
                 <div className={`lg:col-span-6 ${i % 2 ? "lg:order-2" : ""}`}>
                   <p className={`lead font-semibold ${light ? "text-blue" : "text-electric"}`}>{s.when}</p>
@@ -61,7 +61,7 @@ export default function Coaching() {
 
       <section className="band bg-graphite" aria-labelledby="start">
         <div className="wrap">
-          <h2 id="start" className="display d-xl slide">How to get started</h2>
+          <h2 id="start" className="display d-xl rise">How to get started</h2>
           <ol className="mt-14 lg:mt-24 lg:flex lg:items-start">
             {steps.map(([word, text], i) => (
               <li key={word} className={`border-t-4 border-blue pb-12 pt-6 lg:flex-1 lg:pb-0 lg:pr-[4vw] ${["", "lg:mt-[7vw]", "lg:mt-[14vw]"][i]}`}><h3 className="display d-xl">{word}</h3><p className="lead mt-5 max-w-[30ch] text-mute">{text}</p></li>

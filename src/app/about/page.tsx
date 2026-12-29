@@ -31,7 +31,7 @@ export default function About() {
       <section aria-label="Calum’s story" className="overflow-hidden">
         <div className="bg-graphite">
           <div className="wrap py-[clamp(72px,9vw,160px)]">
-            <p className="display slide whitespace-nowrap text-[min(25vw,440px)] font-black !leading-[.76] text-blue">I hated it.</p>
+            <p className="display rise whitespace-nowrap text-[min(25vw,440px)] font-black !leading-[.76] text-blue">I hated it.</p>
             <div className="mt-14 grid gap-x-[5vw] gap-y-5 lg:mt-24 lg:grid-cols-12 lg:items-end">
               <h2 className="display d-xl lg:col-span-7">So I started lifting.</h2>
               <p className="lead lg:col-span-5">When I was around 15 or 16, I started going to the gym and became obsessed with lifting weights. From 16 until around 18 or 19, that’s basically all I did with my spare time.</p>
@@ -54,7 +54,7 @@ export default function About() {
             </div>
           </div>
           <div className="wrap mt-20 grid gap-x-[5vw] gap-y-8 lg:mt-32 lg:grid-cols-12 lg:items-end">
-            <h2 className="display slide text-[min(26vw,330px)] lg:col-span-7 lg:text-[min(17vw,310px)]">Then I kept going.</h2>
+            <h2 className="display rise text-[min(26vw,330px)] lg:col-span-7 lg:text-[min(17vw,310px)]">Then I kept going.</h2>
             <div className="lead space-y-5 lg:col-span-5">
               <p>The half marathon led me into running a full marathon and taking on multiple HYROX events. Now, I couldn’t imagine my life without endurance training.</p>
               <p>That journey completely changed how I view fitness, and it’s a big part of why I love helping other people discover what they’re capable of.</p>
@@ -64,7 +64,7 @@ export default function About() {
       </section>
 
       <section className="overflow-hidden bg-blue py-[clamp(72px,9vw,160px)]" aria-labelledby="capable">
-        <div className="wrap"><h2 id="capable" className="display slide text-[clamp(82px,15.4vw,290px)]">You’re capable of more than you think.</h2></div>
+        <div className="wrap"><h2 id="capable" className="display rise text-[clamp(82px,15.4vw,290px)]">You’re capable of more than you think.</h2></div>
         <div className="wrap mt-14 grid gap-x-[5vw] gap-y-8 lg:mt-24 lg:grid-cols-12">
           <h3 className="display d-lg lg:col-span-6">What it’s like to train with me</h3>
           <div className="lead space-y-5 lg:col-span-6">

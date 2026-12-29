@@ -20,10 +20,10 @@ export default function Prices() {
         </div>
       </section>
 
-      <section aria-label="Coaching prices" className="light bg-pale text-coal">
+      <section aria-label="Coaching prices" className="bg-graphite">
         <ul>
           {services.map((s) => (
-            <li key={s.id} className="border-b border-coal/20">
+            <li key={s.id} className="border-b border-line">
               <div className="wrap grid gap-x-[3vw] gap-y-7 py-12 lg:grid-cols-12 lg:items-center lg:py-14">
                 <div className="flex items-end justify-between gap-5 lg:contents">
                   <p className="display text-[clamp(112px,15vw,270px)] font-black !leading-[.74] lg:col-span-4">{s.price}</p>
@@ -31,11 +31,11 @@ export default function Prices() {
                 </div>
                 <div className="lg:col-span-4">
                   <h2 className="display d-lg lg:text-[clamp(54px,5vw,92px)]">{s.name}</h2>
-                  <p className="mt-3 text-coal/80">{s.line}</p>
+                  <p className="mt-3 text-mute">{s.line}</p>
                   <p className="mt-5 max-lg:hidden">{s.unit && <><span className="font-semibold">{s.unit}</span><br /></>}Paid in 4-week blocks</p>
                 </div>
                 <div className="lg:col-span-4">
-                  <ul className="space-y-2 leading-snug">{s.includes.map((x) => <li key={x} className="flex gap-3"><Check size={20} strokeWidth={2.2} className="mt-px shrink-0 text-blue" aria-hidden />{x}</li>)}</ul>
+                  <ul className="space-y-2 leading-snug">{s.includes.map((x) => <li key={x} className="flex gap-3"><Check size={20} strokeWidth={2.2} className="mt-px shrink-0 text-electric" aria-hidden />{x}</li>)}</ul>
                   <Link href={enquire(s.id)} aria-label={`Enquire about ${s.name}`} className="btn btn-blue mt-7 max-sm:w-full">Enquire<ArrowRight size={19} aria-hidden /></Link>
                 </div>
               </div>
@@ -50,7 +50,7 @@ export default function Prices() {
 
       <Taster title="Try a session first." text="Experience coaching with Calum before committing to a package." cta="Claim your free taster" />
 
-      <section id="cancellation" className="scroll-mt-20 bg-graphite py-20 lg:py-32" aria-labelledby="cancel-h">
+      <section id="cancellation" className="scroll-mt-20 bg-coal py-20 lg:py-32" aria-labelledby="cancel-h">
         <div className="wrap grid gap-x-[5vw] gap-y-10 lg:grid-cols-12">
           <h2 id="cancel-h" className="display d-lg lg:col-span-5">Cancellation policy</h2>
           <dl className="grid gap-8 sm:grid-cols-2 lg:col-span-7">

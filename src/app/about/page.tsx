@@ -75,11 +75,11 @@ export default function About() {
         </div>
       </section>
 
-      <section className="light bg-pale py-[clamp(72px,9vw,160px)] text-coal" aria-labelledby="credentials">
+      <section className="bg-coal py-[clamp(72px,9vw,160px)]" aria-labelledby="credentials">
         <div className="wrap">
-          <h2 id="credentials" className="lead font-semibold text-blue">Qualified and insured</h2>
+          <h2 id="credentials" className="lead font-semibold text-electric">Qualified and insured</h2>
           <ul className="mt-6">
-            {credentials.map((name) => <li key={name} className="display rise border-t border-coal/25 py-[.3em] text-[clamp(42px,6vw,112px)] !leading-[.88] last:border-b">{name}</li>)}
+            {credentials.map((name) => <li key={name} className="display rise border-t border-line py-[.3em] text-[clamp(42px,6vw,112px)] !leading-[.88] last:border-b">{name}</li>)}
           </ul>
         </div>
       </section>

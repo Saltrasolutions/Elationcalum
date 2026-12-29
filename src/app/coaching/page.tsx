@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/coaching" },
 };
 
-const looks = ["bg-coal", "bg-graphite", "light bg-pale text-coal", "bg-coal"];
 const steps = [
   ["Talk", "Book a free consultation and tell Calum what you’re working towards."],
   ["Try", "Come in for a free 45-minute session at Elation."],
@@ -35,22 +34,20 @@ export default function Coaching() {
       <ServiceNav />
 
       {services.map((s, i) => {
-        const light = i === 2;
-        const rule = light ? "border-coal/25" : "border-line";
         return (
-          <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className={`scroll-mt-[132px] overflow-hidden ${looks[i]}`}>
+          <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className={`scroll-mt-[132px] overflow-hidden ${i % 2 ? "bg-graphite" : "bg-coal"}`}>
             <div className="wrap py-[clamp(72px,9vw,160px)]">
               <h2 id={`${s.id}-h`} className={`display d-max rise ${i % 2 ? "lg:text-right" : ""}`}><span className="whitespace-nowrap">{s.name.split(" ")[0]}</span> {s.name.split(" ").slice(1).join(" ")}</h2>
               <div className="mt-10 grid gap-x-[5vw] gap-y-10 lg:mt-16 lg:grid-cols-12">
                 <div className={`lg:col-span-6 ${i % 2 ? "lg:order-2" : ""}`}>
-                  <p className={`lead font-semibold ${light ? "text-blue" : "text-electric"}`}>{s.when}</p>
+                  <p className="lead font-semibold text-electric">{s.when}</p>
                   <p className="say mt-3 max-w-[22ch]">{s.line}</p>
                   {s.id === "online" && <p className="lead mt-6 max-w-[40ch] text-mute"><span className="font-semibold text-white">Event preparation:</span> {onlinePrep}.</p>}
-                  <p className="mt-10 flex flex-wrap items-end gap-x-5 gap-y-2"><span className="display d-lg !leading-[.76]">{s.price}</span><span className="leading-snug">{s.unit && <span className="block font-semibold">{s.unit}</span>}<span className={light ? "text-coal/75" : "text-mute"}>Paid in 4-week blocks</span></span></p>
+                  <p className="mt-10 flex flex-wrap items-end gap-x-5 gap-y-2"><span className="display d-lg !leading-[.76]">{s.price}</span><span className="leading-snug">{s.unit && <span className="block font-semibold">{s.unit}</span>}<span className="text-mute">Paid in 4-week blocks</span></span></p>
                   <Link href={enquire(s.id)} className="btn btn-blue mt-9 max-lg:hidden">Enquire about this coaching<ArrowRight size={19} aria-hidden /></Link>
                 </div>
                 <ul className={`lg:col-span-6 ${i % 2 ? "lg:order-1" : ""}`}>
-                  {s.includes.map((x) => <li key={x} className={`display border-t py-[.36em] text-[clamp(29px,3.1vw,58px)] !font-semibold !leading-[.95] last:border-b ${rule}`}>{x}</li>)}
+                  {s.includes.map((x) => <li key={x} className="display border-t border-line py-[.36em] text-[clamp(29px,3.1vw,58px)] !font-semibold !leading-[.95] last:border-b">{x}</li>)}
                 </ul>
                 <Link href={enquire(s.id)} className="btn btn-blue sm:justify-self-start lg:hidden">Enquire about this coaching<ArrowRight size={19} aria-hidden /></Link>
               </div>
@@ -59,7 +56,7 @@ export default function Coaching() {
         );
       })}
 
-      <section className="band bg-graphite" aria-labelledby="start">
+      <section className="band bg-coal" aria-labelledby="start">
         <div className="wrap">
           <h2 id="start" className="display d-xl rise">How to get started</h2>
           <ol className="mt-14 lg:mt-24 lg:flex lg:items-start">
@@ -71,7 +68,7 @@ export default function Coaching() {
         </div>
       </section>
 
-      <section className="bg-coal py-20 lg:py-32" aria-labelledby="also">
+      <section className="bg-graphite py-20 lg:py-32" aria-labelledby="also">
         <div className="wrap">
           <h2 id="also" className="lead font-semibold text-electric">Also with Calum</h2>
           <div className="mt-6">

@@ -36,7 +36,7 @@ export default function Home() {
               <Link href="/coaching" className="btn btn-line">Explore coaching</Link>
             </div>
             <div className="mt-7 flex items-center justify-between lg:mt-16 lg:justify-start lg:gap-8">
-              <p className="font-semibold uppercase">Glasgow | Elation Gym</p>
+              <p className="font-semibold uppercase">Glasgow | Elation Fitness Training</p>
               <a href="#pillars" aria-label="Scroll down" className="relative block h-14 w-11"><span className="absolute inset-y-0 left-1/2 w-0.5 overflow-hidden bg-white/25"><span className="cue block size-full bg-white" /></span></a>
             </div>
           </div>
@@ -71,7 +71,7 @@ export default function Home() {
           </div>
           <div className="flex flex-col justify-center px-[max(20px,4.5vw)] py-16 lg:py-24">
             <h2 id="intro" className="head h-xl">I’m Calum.</h2>
-            <p className="mt-8 max-w-[30ch] text-[clamp(21px,2vw,29px)] font-medium leading-snug">A personal trainer based at Elation Gym in Glasgow. I help people build strength, improve their fitness and discover what they’re truly capable of.</p>
+            <p className="mt-8 max-w-[30ch] text-[clamp(21px,2vw,29px)] font-medium leading-snug">A personal trainer based at Elation Fitness Training in Glasgow. I help people build strength, improve their fitness and discover what they’re truly capable of.</p>
             <Link href="/about" className="btn btn-blue mt-10 self-start">Get to know me<ArrowRight size={20} aria-hidden /></Link>
           </div>
         </div>

@@ -23,7 +23,7 @@ export function Moments() {
             : <p className="lead max-w-[36ch] text-mute">Strength, running and HYROX, from the gym floor to race day.</p>}
         </div>
         <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-12 lg:grid-rows-[380px_380px] lg:gap-4">
-          <LoopVideo src="/media/run-elation.mp4" poster={poster} alt="Calum running on a treadmill at Elation Gym" sizes="(min-width:1024px) 33vw, 100vw"
+          <LoopVideo src="/media/run-elation.mp4" poster={poster} alt="Calum running on a treadmill at Elation Fitness Training" sizes="(min-width:1024px) 33vw, 100vw"
             className="relative col-span-2 aspect-[4/5] object-[40%_30%] lg:col-span-4 lg:row-span-2 lg:aspect-auto" />
           {pics.map((p) => (
             <div key={p.alt} className={`photo relative aspect-[4/5] lg:!aspect-auto ${p.c}`}>

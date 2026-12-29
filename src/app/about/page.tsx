@@ -11,7 +11,7 @@ import { LoopVideo } from "@/components/LoopVideo";
 
 export const metadata: Metadata = {
   title: "About Calum McNeill",
-  description: "How Calum went from one of the weakest in the room to marathons and HYROX, and what it’s like to train with him at Elation Gym Glasgow.",
+  description: "How Calum went from one of the weakest in the room to marathons and HYROX, and what it’s like to train with him at Elation Fitness Training in Glasgow.",
   alternates: { canonical: "/about" },
 };
 
@@ -66,7 +66,7 @@ export default function About() {
 
       <section className="on-dark bg-navy text-white" aria-labelledby="endurance">
         <div className="mx-auto grid max-w-[1600px] lg:grid-cols-2">
-          <LoopVideo src="/media/run-elation.mp4" poster={poster} alt="Calum running on a treadmill at Elation Gym" sizes="(min-width:1024px) 50vw, 100vw" className="relative aspect-[4/5] object-[50%_25%] lg:aspect-auto lg:min-h-[860px]" />
+          <LoopVideo src="/media/run-elation.mp4" poster={poster} alt="Calum running on a treadmill at Elation Fitness Training" sizes="(min-width:1024px) 50vw, 100vw" className="relative aspect-[4/5] object-[50%_25%] lg:aspect-auto lg:min-h-[860px]" />
           <div className="flex flex-col justify-center px-[max(20px,4.5vw)] py-16 lg:py-24">
             <h2 id="endurance" className="head h-lg">Then I kept going.</h2>
             <p className="lead mt-7 max-w-[46ch]">The half marathon led me into running a full marathon and taking on multiple HYROX events. Now, I couldn’t imagine my life without endurance training.</p>

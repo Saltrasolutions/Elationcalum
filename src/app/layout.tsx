@@ -11,7 +11,7 @@ const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const base = host ? `https://${host}` : "http://localhost:3000";
 const description =
-  "Personal training and performance coaching with Calum McNeill at Elation Gym Glasgow. Strength, HYROX, running and general fitness. Book a free consultation.";
+  "Personal training and performance coaching with Calum McNeill at Elation Fitness Training in Glasgow. Strength, HYROX, running and general fitness. Book a free consultation.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(base),
@@ -26,7 +26,7 @@ export const viewport: Viewport = { themeColor: "#0a1422", viewportFit: "cover" 
 const business = {
   "@context": "https://schema.org", "@type": "LocalBusiness", name: "elationcal", description, url: base,
   image: `${base}/og.jpg`, telephone: "+447833993923", email: site.email, founder: { "@type": "Person", name: site.name },
-  address: { "@type": "PostalAddress", streetAddress: "Elation Gym Glasgow, 419 Balmore Road, Parkhouse Business Park", addressLocality: "Glasgow", postalCode: "G22 6NU", addressCountry: "GB" },
+  address: { "@type": "PostalAddress", streetAddress: "Elation Fitness Training, 419 Balmore Road, Parkhouse Business Park", addressLocality: "Glasgow", postalCode: "G22 6NU", addressCountry: "GB" },
   ...(instagramUrl ? { sameAs: [instagramUrl] } : {}),
 };
 

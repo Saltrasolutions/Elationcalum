@@ -9,7 +9,7 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 export const metadata: Metadata = {
   title: "Book a free consultation",
-  description: "Message Calum McNeill on WhatsApp, email or the enquiry form to book a free consultation at Elation Gym Glasgow, 419 Balmore Road, G22 6NU.",
+  description: "Message Calum McNeill on WhatsApp, email or the enquiry form to book a free consultation at Elation Fitness Training, 419 Balmore Road, G22 6NU.",
   alternates: { canonical: "/contact" },
 };
 
@@ -45,7 +45,7 @@ export default function Contact() {
             <a href={directions} target="_blank" rel="noopener noreferrer" className="btn btn-white mt-8 self-start">Get directions<ArrowUpRight size={20} aria-hidden /></a>
           </div>
           <div className="photo relative aspect-[5/4] lg:col-span-4 lg:aspect-auto lg:min-h-[600px]"><Image src={group} alt="Black turf with white lanes and a training group beneath hexagonal lights" fill sizes="(min-width:1024px) 34vw, 100vw" className="object-cover object-[50%_40%]" /></div>
-          <iframe title="Map showing Elation Gym Glasgow" src={mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[380px] w-full border-0 bg-paper lg:col-span-4 lg:h-full" />
+          <iframe title="Map showing Elation Fitness Training" src={mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[380px] w-full border-0 bg-paper lg:col-span-4 lg:h-full" />
         </div>
       </section>
     </>

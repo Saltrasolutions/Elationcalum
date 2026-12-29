@@ -1,4 +1,4 @@
-/** White turf lanes running to a vanishing point, after the floor at Elation Gym. */
+/** White turf lanes running to a vanishing point, after the floor at Elation Fitness Training. */
 export function Lanes({ className = "" }: { className?: string }) {
   return (
     <svg className={`pointer-events-none absolute inset-0 size-full ${className}`} viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">

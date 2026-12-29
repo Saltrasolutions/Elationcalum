@@ -7,7 +7,7 @@ export const site = {
   phoneHref: "tel:+447833993923",
   email: "cmcoaching25@gmail.com",
   whatsappNumber: "447833993923",
-  gym: "Elation Gym Glasgow",
+  gym: "Elation Fitness Training",
   address: ["419 Balmore Road", "Parkhouse Business Park", "Glasgow", "G22 6NU"],
   /** Set to Calum's username, without the @, to switch on every Instagram link. */
   instagram: "elationcal" as string | null,

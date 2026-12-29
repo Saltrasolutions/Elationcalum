@@ -72,7 +72,7 @@
   .pillar { position: relative; isolation: isolate; border-top: 1px solid var(--color-line); }
   .pillar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-blue); transform: scaleX(0); transform-origin: left; transition: transform .65s var(--ease-out); }
   .pillar .word { transition: translate .65s var(--ease-out); }
-  @media (hover: hover) { .pillar:hover::before { transform: scaleX(1); } .pillar:hover .word { translate: 1.2vw 0; } .pillar:hover p { color: #fff; } }
+  @media (hover: hover) { .pillar:hover::before { transform: scaleX(1); } .pillar:hover .word { translate: 1.2vw 0; } .pillar:hover :is(p, span) { color: #fff; } }
 }
 
 /* Movement is CSS only: without support, or with Reduce Motion on, everything simply sits in place. */
@@ -85,13 +85,11 @@
   @supports (animation-timeline: view()) {
     .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
     .drift > img, .drift > div { animation: drift linear both; animation-timeline: view(); }
-    .pillar .word { animation: light linear both; animation-timeline: view(); animation-range: entry 40% cover 38%; }
   }
 }
 @keyframes line { from { transform: translateY(108%); } }
 @keyframes rise { from { opacity: 0; transform: translateY(34px); } }
 @keyframes drift { from { transform: translateY(-5%) scale(1.12); } to { transform: translateY(5%) scale(1.12); } }
-@keyframes light { from { color: #4a4f59; } to { color: #fff; } }
 @keyframes fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

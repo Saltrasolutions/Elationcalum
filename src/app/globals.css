@@ -72,7 +72,7 @@
   .pillar { position: relative; isolation: isolate; border-top: 1px solid var(--color-line); }
   .pillar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-blue); transform: scaleX(0); transform-origin: left; transition: transform .65s var(--ease-out); }
   .pillar .word { transition: translate .65s var(--ease-out); }
-  @media (hover: hover) { .pillar:hover::before { transform: scaleX(1); } .pillar:hover .word { translate: 1.2vw 0; } .pillar:hover :is(p, span) { color: #fff; } }
+  @media (hover: hover) { .pillar:hover::before { transform: scaleX(1); } .pillar:hover .word { translate: 1.2vw 0; } .pillar:hover :is(p, span) { color: #fff !important; } }
 }
 
 /* Movement is CSS only: without support, or with Reduce Motion on, everything simply sits in place. */

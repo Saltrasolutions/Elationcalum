@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import team from "@/assets/team.jpg";
 import patch from "@/assets/patch.jpg";
 import race from "@/assets/race.jpg";
 import { Closing } from "@/components/Closing";
@@ -64,12 +63,11 @@ export default function About() {
         </div>
       </section>
 
-      <section className="overflow-hidden bg-blue pt-[clamp(72px,9vw,160px)]" aria-labelledby="capable">
+      <section className="overflow-hidden bg-blue py-[clamp(72px,9vw,160px)]" aria-labelledby="capable">
         <div className="wrap"><h2 id="capable" className="display slide text-[clamp(82px,15.4vw,290px)]">You’re capable of more than you think.</h2></div>
-        <div className="mt-14 lg:mt-20 lg:grid lg:grid-cols-12 lg:items-end">
-          <div className="photo relative aspect-[4/3] lg:order-2 lg:col-span-7"><Image src={team} alt="Calum with a group of seven people on the gym floor at Elation" fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover" /></div>
-          <div className="lead space-y-5 px-[max(22px,4vw)] py-14 lg:col-span-5 lg:py-20">
-            <h3 className="display d-lg mb-8">What it’s like to train with me</h3>
+        <div className="wrap mt-14 grid gap-x-[5vw] gap-y-8 lg:mt-24 lg:grid-cols-12">
+          <h3 className="display d-lg lg:col-span-6">What it’s like to train with me</h3>
+          <div className="lead space-y-5 lg:col-span-6">
             <p>I like to make people realise what they are capable of, because usually people can do a lot more than they think.</p>
             <p>I’ve trained all kinds of people, from athletes to older people, younger adults and children, as well as people with additional needs. I’ve always been able to work with what’s best for each individual.</p>
             <p>That means building your confidence, developing consistency and working towards things you may have thought were beyond you.</p>

@@ -28,7 +28,7 @@ export const services = [
 export const onlinePrep = "HYROX, marathons, half marathons and other fitness events";
 
 export const extras = [
-  { id: "classes", name: "Classes and bootcamps", line: "Prefer the energy of a class? Ask Calum about his classes and bootcamps." },
+  { id: "classes", name: "Classes and bootcamps", line: "Prefer a class? Ask Calum about classes and bootcamps." },
   { id: "sports", name: "Sports-specific training", line: "Training for a sport? Ask Calum about coaching built around it." },
 ];
 

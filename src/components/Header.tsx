@@ -30,16 +30,16 @@ export function Header() {
         <nav aria-label="Main" className="hidden items-center gap-7 xl:flex">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined}
-              className="relative py-3 text-[15px] font-semibold after:absolute after:inset-x-0 after:bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100">
+              className="relative py-3 text-[15px] font-medium after:absolute after:inset-x-0 after:bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100">
               {n.label}
             </Link>
           ))}
-          <Link href={BOOK} className="btn btn-white !min-h-[46px] !px-5 !py-2.5 !text-[13px]">Book your free consultation</Link>
+          <Link href={BOOK} className="btn btn-white !min-h-[44px] !px-5 !py-2.5 !text-[15px]">Book your free consultation</Link>
         </nav>
         <button type="button" onClick={() => menu.current?.showModal()} aria-label="Open menu" className="-mr-2.5 grid size-12 place-items-center xl:hidden"><Menu size={28} aria-hidden /></button>
       </div>
 
-      <dialog ref={menu} aria-label="Menu" className="on-dark m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-blue text-white">
+      <dialog ref={menu} aria-label="Menu" className="on-dark m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-navy text-white">
         <div className="wrap flex min-h-full flex-col pb-8">
           <div className="flex h-[76px] shrink-0 items-center justify-between" onClick={(e) => (e.target as Element).closest("a") && close()}>
             <Brand />
@@ -48,12 +48,12 @@ export function Header() {
           <nav aria-label="Mobile" className="my-auto py-6">
             {nav.map((n) => (
               <Link key={n.href} href={n.href} onClick={close} aria-current={path === n.href ? "page" : undefined}
-                className="head flex items-center justify-between border-b border-white/30 py-4 text-[clamp(26px,8vw,40px)] aria-[current=page]:underline decoration-2 underline-offset-8">
-                {n.label}<ArrowRight size={24} aria-hidden />
+                className="title flex items-center justify-between border-b border-white/20 py-4 text-[clamp(28px,8vw,38px)] aria-[current=page]:text-electric">
+                {n.label}<ArrowRight size={22} strokeWidth={1.5} aria-hidden />
               </Link>
             ))}
           </nav>
-          <Link href={BOOK} onClick={close} className="btn btn-white w-full">Book your free consultation</Link>
+          <Link href={BOOK} onClick={close} className="btn btn-blue w-full">Book your free consultation</Link>
           <div className="mt-4 flex flex-wrap justify-between gap-x-6">
             <a className="link" href={whatsapp()} target="_blank" rel="noopener noreferrer">WhatsApp</a>
             <a className="link" href={site.phoneHref}>{site.phoneDisplay}</a>

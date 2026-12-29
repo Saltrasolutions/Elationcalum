@@ -20,13 +20,13 @@ export function QuickContact() {
   return (
     <div className="on-dark pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-center justify-end gap-2.5 p-3 pb-[max(12px,env(safe-area-inset-bottom))] lg:px-3 lg:py-6">
       {!contact && (
-        <Link href={BOOK} inert={!bar} className={`btn btn-blue flex-1 border-white/40! shadow-lg shadow-navy/30 lg:hidden ${bar ? "pointer-events-auto" : "translate-y-24"} transition-transform! duration-300`}>
+        <Link href={BOOK} inert={!bar} className={`btn btn-blue flex-1 border-white/25! shadow-lg shadow-navy/20 lg:hidden ${bar ? "pointer-events-auto" : "translate-y-24"} transition-transform! duration-300`}>
           Book free consultation
         </Link>
       )}
       <a href={whatsapp()} target="_blank" rel="noopener noreferrer" aria-label="Message Calum on WhatsApp"
-        className={`${past ? "" : "max-lg:invisible"} pointer-events-auto grid size-[54px] shrink-0 place-items-center rounded border-2 border-white/40 bg-navy text-white shadow-lg shadow-navy/30 transition-colors hover:bg-blue lg:size-14 lg:rounded-full`}>
-        <WhatsAppIcon size={28} />
+        className={`${past ? "" : "max-lg:invisible"} pointer-events-auto grid size-[54px] shrink-0 place-items-center rounded-[2px] border border-white/25 bg-navy text-white shadow-lg shadow-navy/20 transition-colors hover:bg-blue lg:size-14 lg:rounded-full`}>
+        <WhatsAppIcon size={25} />
       </a>
     </div>
   );

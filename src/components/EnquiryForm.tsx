@@ -55,8 +55,8 @@ export function EnquiryForm({ delivers }: { delivers: boolean }) {
       failed: ["That didn’t send.", "Something went wrong and Calum hasn’t received your enquiry. Your answers are safe: send them by WhatsApp or email instead."],
     }[state];
     return (
-      <div ref={panel} tabIndex={-1} role={state === "failed" ? "alert" : "status"} className="mt-8 border-t-2 border-blue pt-8 outline-none">
-        <p className="head h-lg text-blue">{copy[0]}</p>
+      <div ref={panel} tabIndex={-1} role={state === "failed" ? "alert" : "status"} className="mt-8 border-t border-blue pt-8 outline-none">
+        <p className="title t-lg text-blue">{copy[0]}</p>
         <p className="lead mt-5 max-w-[46ch]">{copy[1]}</p>
         {state !== "sent" && (
           <>
@@ -74,7 +74,7 @@ export function EnquiryForm({ delivers }: { delivers: boolean }) {
 
   const props = (k: keyof Enquiry) => ({ id: `f-${k}`, name: k, "aria-invalid": errors[k] ? true : undefined, "aria-describedby": errors[k] ? `e-${k}` : undefined });
   const err = (k: keyof Enquiry) => errors[k] && <p id={`e-${k}`} className="mt-2 text-[15px] font-semibold text-[#b3161b]">{errors[k]}</p>;
-  const label = (k: keyof Enquiry, t: string) => <label htmlFor={`f-${k}`} className="mb-2 block font-bold">{t}</label>;
+  const label = (k: keyof Enquiry, t: string) => <label htmlFor={`f-${k}`} className="block text-[15px] font-medium text-mute">{t}</label>;
   const pick = (k: "coaching" | "experience", opts: { id: string; name: string }[]) => (
     <select {...props(k)} required value={v[k]} onChange={(e) => set(k, e.target.value)} className="field">
       <option value="" disabled>Choose one</option>
@@ -82,14 +82,14 @@ export function EnquiryForm({ delivers }: { delivers: boolean }) {
     </select>
   );
   return (
-    <form ref={form} onSubmit={submit} noValidate className="mt-8 grid gap-6 sm:grid-cols-2">
+    <form ref={form} onSubmit={submit} noValidate className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2">
       <div className="sm:col-span-2">{label("name", "Full name")}<input {...props("name")} required autoComplete="name" value={v.name} onChange={(e) => set("name", e.target.value)} className="field" />{err("name")}</div>
       <div>{label("email", "Email address")}<input {...props("email")} required type="email" autoComplete="email" value={v.email} onChange={(e) => set("email", e.target.value)} className="field" />{err("email")}</div>
       <div>{label("phone", "Phone number")}<input {...props("phone")} required type="tel" autoComplete="tel" value={v.phone} onChange={(e) => set("phone", e.target.value)} className="field" />{err("phone")}</div>
-      <div className="sm:col-span-2">{label("goal", "What are you looking to achieve?")}<textarea {...props("goal")} required rows={4} value={v.goal} onChange={(e) => set("goal", e.target.value)} className="field" />{err("goal")}</div>
+      <div className="sm:col-span-2">{label("goal", "What are you looking to achieve?")}<textarea {...props("goal")} required rows={3} value={v.goal} onChange={(e) => set("goal", e.target.value)} className="field" />{err("goal")}</div>
       <div>{label("coaching", "Which coaching option interests you?")}{pick("coaching", coachingOptions)}{err("coaching")}</div>
       <div className="flex flex-col justify-end"><div>{label("experience", "Previous training experience")}{pick("experience", experienceOptions.map((x) => ({ id: x, name: x })))}{err("experience")}</div></div>
-      <div className="sm:col-span-2">{label("extra", "Additional information (optional)")}<textarea {...props("extra")} rows={3} value={v.extra} onChange={(e) => set("extra", e.target.value)} className="field" />{err("extra")}</div>
+      <div className="sm:col-span-2">{label("extra", "Additional information (optional)")}<textarea {...props("extra")} rows={2} value={v.extra} onChange={(e) => set("extra", e.target.value)} className="field" />{err("extra")}</div>
       <div className="absolute -left-[9999px]" aria-hidden="true"><label>Leave this empty<input ref={trap} name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <div className="sm:col-span-2">
         <label className="flex cursor-pointer items-start gap-3.5"><input {...props("consent")} type="checkbox" required checked={v.consent} onChange={(e) => set("consent", e.target.checked)} className="mt-0.5 size-6 shrink-0 accent-blue" />

@@ -1,49 +1,46 @@
 "use client";
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
 
-type Props = { src: string; poster: StaticImageData; alt: string; sizes: string; preload?: boolean; className?: string; buttonClass?: string };
+type Props = { name: "run-solo" | "run-elation" | "run-side"; poster: StaticImageData; alt: string; sizes: string; eager?: boolean; className?: string };
 
-/** Silent loop over a still image. The clip downloads only when it is near the screen, and
- *  never by itself for visitors who prefer reduced motion or have data saving on. */
-export function LoopVideo({ src, poster, alt, sizes, preload, className = "", buttonClass = "bottom-4 left-4" }: Props) {
+/** Silent background footage that starts by itself, with a matching still underneath while it loads.
+ *  The tag is written as plain HTML because React leaves `muted` out of server markup, and phones
+ *  only allow autoplay when it is there. `eager` puts the video in the page's first HTML. */
+export function LoopVideo({ name, poster, alt, sizes, eager = false, className = "" }: Props) {
   const box = useRef<HTMLDivElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
-  const wanted = useRef(true);
-  const [load, setLoad] = useState(false);
-  const [shown, setShown] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [near, setNear] = useState(eager);
 
   useEffect(() => {
-    const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (saver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) wanted.current = false;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && wanted.current) { setLoad(true); video.current?.play().catch(() => {}); }
-      else video.current?.pause();
-    }, { rootMargin: "150px" });
-    if (box.current) io.observe(box.current);
+    const el = box.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "700px" });
+    io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [near]);
 
-  useEffect(() => { if (load && wanted.current) video.current?.play().catch(() => {}); }, [load]);
-
-  const toggle = () => {
-    const v = video.current;
+  useEffect(() => {
+    const v = box.current?.querySelector("video");
     if (!v) return;
-    wanted.current = v.paused;
-    if (v.paused) { setLoad(true); if (load) v.play().catch(() => {}); } else v.pause();
-  };
+    // Browsers can refuse the first attempt (Low Power Mode, a background tab): try again on the next sign of life.
+    const play = () => { if (v.paused) { v.muted = true; v.play().catch(() => {}); } };
+    play();
+    const events = ["touchstart", "click", "scroll"] as const;
+    const stop = () => events.forEach((x) => window.removeEventListener(x, play));
+    events.forEach((x) => window.addEventListener(x, play, { passive: true }));
+    v.addEventListener("playing", stop, { once: true });
+    document.addEventListener("visibilitychange", play);
+    return () => { stop(); document.removeEventListener("visibilitychange", play); };
+  }, [near]);
+
   return (
     <div ref={box} className={`overflow-hidden ${className}`}>
-      <Image src={poster} alt={alt} fill sizes={sizes} preload={preload} className="object-cover object-[inherit]" />
-      <video ref={video} src={load ? src : undefined} muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}
-        onPlaying={() => { setShown(true); setPlaying(true); }} onPause={() => setPlaying(false)}
-        className={`absolute inset-0 size-full object-cover object-[inherit] transition-opacity duration-700 ${shown ? "opacity-100" : "opacity-0"}`} />
-      <button type="button" onClick={toggle} aria-label={playing ? "Pause video" : "Play video"}
-        className={`on-dark absolute z-20 grid size-11 place-items-center rounded-full bg-navy/70 text-white transition-colors hover:bg-blue ${buttonClass}`}>
-        {playing ? <Pause size={17} aria-hidden /> : <Play size={17} aria-hidden />}
-      </button>
+      <Image src={poster} alt={alt} fill sizes={sizes} preload={eager} className="object-cover object-[inherit]" />
+      {near && (
+        <div aria-hidden="true" className="absolute inset-0 object-[inherit]" dangerouslySetInnerHTML={{
+          __html: `<video autoplay muted loop playsinline disablepictureinpicture tabindex="-1" class="size-full object-cover object-[inherit]"><source src="/media/${name}-hd.mp4" type="video/mp4" media="(min-width: 1024px)"><source src="/media/${name}.mp4" type="video/mp4"></video>`,
+        }} />
+      )}
     </div>
   );
 }

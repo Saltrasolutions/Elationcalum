@@ -28,10 +28,10 @@ export default function Coaching() {
   return (
     <>
       <section className="on-dark relative isolate overflow-hidden bg-navy text-white">
-        <div className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[64vw]"><Image src={row} alt="" fill preload sizes="(min-width:1024px) 64vw, 100vw" className="object-cover object-[12%_40%] opacity-70 lg:object-[0%_36%] lg:opacity-100" /></div>
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-navy via-navy/50 to-navy/60 lg:from-navy lg:from-12% lg:via-navy/25 lg:via-45% lg:to-navy/45" />
+        <div className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[64vw]"><Image src={row} alt="" fill preload sizes="(min-width:1024px) 64vw, 100vw" className="object-cover object-[8%_40%] opacity-90 lg:object-[0%_36%] lg:opacity-100" /></div>
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-navy from-20% via-navy/70 via-55% to-navy/20 lg:from-navy lg:from-12% lg:via-navy/25 lg:via-45% lg:to-navy/45" />
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy from-36% to-transparent to-58% max-lg:hidden" />
-        <div className="wrap pb-14 pt-44 lg:pb-20 lg:pt-[260px]">
+        <div className="wrap pb-14 pt-[336px] lg:pb-20 lg:pt-[260px]">
           <h1 className="display d-xl max-w-[12em] lg:max-w-[6em]">Coaching that fits you.</h1>
           <p className="lead mt-6">How do you want to train?</p>
           <ul className="mt-5 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">

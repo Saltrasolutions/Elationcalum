@@ -3,10 +3,7 @@ import Image from "next/image";
 import { Award, HeartPulse, ShieldCheck, Timer, Trophy } from "lucide-react";
 import patch from "@/assets/patch.jpg";
 import race from "@/assets/race.jpg";
-import sled from "@/assets/sled.jpg";
-import poster from "@/assets/run-elation.jpg";
 import { Closing } from "@/components/Closing";
-import { LoopVideo } from "@/components/LoopVideo";
 
 export const metadata: Metadata = {
   title: "About Calum McNeill",
@@ -38,37 +35,28 @@ export default function About() {
       </section>
 
       <section className="band" aria-label="Calum’s story">
-        <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-20">
-          <div className="photo relative aspect-[4/3]"><Image src={sled} alt="Calum pulling a weighted sled by rope as spectators watch" fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover object-[0%_62%]" /></div>
-          <div className="rise">
-            <h2 className="title t-lg">So I started lifting.</h2>
-            <p className="lead mt-6">When I was around 15 or 16, I started going to the gym and became obsessed with lifting weights. From 16 until around 18 or 19, that’s basically all I did with my spare time.</p>
-          </div>
+        <div className="wrap grid gap-x-16 gap-y-6 lg:grid-cols-12">
+          <h2 className="title t-lg lg:col-span-5">So I started lifting.</h2>
+          <p className="lead lg:col-span-6 lg:col-start-7 lg:pt-2">When I was around 15 or 16, I started going to the gym and became obsessed with lifting weights. From 16 until around 18 or 19, that’s basically all I did with my spare time.</p>
         </div>
-
         <div className="wrap py-20 lg:py-36">
-          <p className="title rise max-w-[24ch] text-[clamp(31px,4.6vw,76px)]">I’d become really strong, but realised I <span className="text-blue">couldn’t run for the length of myself!</span></p>
+          <p className="title rise max-w-[24ch] text-[clamp(33px,5.6vw,96px)]">I’d become really strong, but realised I <span className="text-blue">couldn’t run for the length of myself!</span></p>
         </div>
-
-        <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-x-16">
-          <div className="lg:col-span-5 lg:self-center">
-            <h2 className="title t-lg">So I signed up for a half marathon.</h2>
-            <p className="lead mt-6">That’s when I decided to sign up for the Edinburgh Half Marathon. It took me a while to fall in love with running, but now I couldn’t imagine my life without it.</p>
-          </div>
-          <figure className="lg:col-span-7">
-            <div className="photo relative aspect-[4/5] lg:aspect-[7/8]"><Image src={race} alt="Calum running a race in the rain, wearing number 959" fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover object-[50%_40%]" /></div>
+        <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-12">
+          <figure className="lg:order-2 lg:col-span-7">
+            <div className="photo relative aspect-[4/5]"><Image src={race} alt="Calum running a race in the rain, wearing number 959" fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover object-[50%_40%]" /></div>
             <figcaption className="mt-3 text-[15px] text-mute">Racing in Glasgow, 2026</figcaption>
           </figure>
-        </div>
-      </section>
-
-      <section className="on-dark bg-navy text-white" aria-labelledby="endurance">
-        <div className="mx-auto grid max-w-[1520px] lg:grid-cols-2">
-          <LoopVideo name="run-elation" poster={poster} alt="Calum running on a treadmill at Elation Fitness Training" sizes="(min-width:1024px) 50vw, 100vw" className="relative aspect-[4/5] object-[50%_25%] lg:aspect-auto lg:min-h-[860px]" />
-          <div className="flex flex-col justify-center px-[max(22px,5vw)] py-16 lg:py-24">
-            <h2 id="endurance" className="title t-lg">Then I kept going.</h2>
-            <p className="lead mt-7 max-w-[46ch]">The half marathon led me into running a full marathon and taking on multiple HYROX events. Now, I couldn’t imagine my life without endurance training.</p>
-            <p className="lead mt-5 max-w-[46ch]">That journey completely changed how I view fitness, and it’s a big part of why I love helping other people discover what they’re capable of.</p>
+          <div className="flex flex-col justify-between gap-14 lg:col-span-5 lg:pb-9">
+            <div>
+              <h2 className="title t-lg">So I signed up for a half marathon.</h2>
+              <p className="lead mt-6">That’s when I decided to sign up for the Edinburgh Half Marathon. It took me a while to fall in love with running, but now I couldn’t imagine my life without it.</p>
+            </div>
+            <div>
+              <h2 className="title t-lg">Then I kept going.</h2>
+              <p className="lead mt-6">The half marathon led me into running a full marathon and taking on multiple HYROX events. Now, I couldn’t imagine my life without endurance training.</p>
+              <p className="lead mt-5">That journey completely changed how I view fitness, and it’s a big part of why I love helping other people discover what they’re capable of.</p>
+            </div>
           </div>
         </div>
       </section>

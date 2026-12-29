@@ -1,15 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
-import patch from "@/assets/patch.jpg";
 import poster from "@/assets/run-solo.jpg";
 import { site } from "@/content/site";
 import { BOOK } from "@/content/services";
 import { testimonials } from "@/content/testimonials";
 import { Closing } from "@/components/Closing";
-import { GoalPicker } from "@/components/GoalPicker";
+import { Goals } from "@/components/Goals";
+import { InstagramLink } from "@/components/InstagramLink";
 import { LoopVideo } from "@/components/LoopVideo";
-import { Moments } from "@/components/Moments";
 import { Taster } from "@/components/Taster";
 import { Testimonials } from "@/components/Testimonials";
 
@@ -52,28 +50,18 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="band" aria-labelledby="goals">
-        <div className="wrap">
-          <h2 id="goals" className="title t-lg mb-12 max-w-[16ch] lg:mb-20">What are you working towards?</h2>
-          <GoalPicker />
-        </div>
-      </section>
+      <Goals />
 
       <section className="band bg-paper" aria-labelledby="intro">
-        <div className="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-0">
-          <div className="lg:order-2 lg:col-span-5 lg:col-start-8"><div className="photo relative aspect-[4/5]">
-            <Image src={patch} alt="Calum smiling and holding a HYROX Poznań patch" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover object-[100%_10%]" />
-          </div></div>
-          <div className="lg:col-span-6">
-            <h2 id="intro" className="title rise text-[clamp(29px,3.15vw,52px)] !leading-[1.16]">I’m Calum, a personal trainer based at {site.gym} in Glasgow. I help people build strength, improve their fitness and <span className="text-blue">discover what they’re truly capable of.</span></h2>
-            <Link href="/about" className="link mt-9 text-lg">Get to know me<ArrowRight size={19} strokeWidth={1.7} aria-hidden /></Link>
-          </div>
+        <div className="wrap">
+          <h2 id="intro" className="title rise max-w-[25ch] text-[clamp(31px,4.7vw,80px)]">I’m Calum, a personal trainer based at {site.gym} in Glasgow. I help people build strength, improve their fitness and <span className="text-blue">discover what they’re truly capable of.</span></h2>
+          <Link href="/about" className="link mt-10 text-lg lg:mt-14">Get to know me<ArrowRight size={19} strokeWidth={1.7} aria-hidden /></Link>
         </div>
       </section>
 
       <Taster title="Your first session is on me." text="Not sure if personal training is right for you? Come in, meet Calum and experience a session for yourself." cta="Book your free session" />
       <Testimonials items={testimonials} />
-      <Moments />
+      <InstagramLink />
       <Closing />
     </>
   );

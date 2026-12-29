@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Suspense } from "react";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
-import group from "@/assets/group.jpg";
 import { directions, instagramUrl, mapEmbed, site, whatsapp } from "@/content/site";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
@@ -44,8 +42,7 @@ export default function Contact() {
             <address className="lead mt-7 not-italic"><span className="font-semibold">{site.gym}</span>{site.address.map((l) => <span key={l} className="block">{l}</span>)}</address>
             <a href={directions} target="_blank" rel="noopener noreferrer" className="btn btn-white mt-8 self-start">Get directions<ArrowUpRight size={20} aria-hidden /></a>
           </div>
-          <div className="photo relative aspect-[5/4] lg:col-span-4 lg:aspect-auto lg:min-h-[600px]"><Image src={group} alt="Black turf with white lanes and a training group beneath hexagonal lights" fill sizes="(min-width:1024px) 34vw, 100vw" className="object-cover object-[50%_40%]" /></div>
-          <iframe title="Map showing Elation Fitness Training" src={mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[380px] w-full border-0 bg-paper lg:col-span-4 lg:h-full" />
+          <iframe title="Map showing Elation Fitness Training" src={mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[420px] w-full border-0 bg-paper lg:col-span-8 lg:h-[600px]" />
         </div>
       </section>
     </>

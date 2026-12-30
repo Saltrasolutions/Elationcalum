@@ -6,7 +6,7 @@ import { Taster } from "@/components/Taster";
 
 export const metadata: Metadata = {
   title: "Personal training prices in Glasgow",
-  description: "1-to-1 coaching from Calum McNeill is £35 per hour, 2-to-1 is £25 per hour, small group PT is £20 and online coaching is £99. Paid in 4-week blocks.",
+  description: "1-to-1 coaching from Calum McNeill is £35 per hour, 2-to-1 is £25 per hour, small group PT is £20 per person, per session, and online coaching is £99. Paid in 4-week blocks.",
   alternates: { canonical: "/prices" },
 };
 

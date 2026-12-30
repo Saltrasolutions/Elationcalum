@@ -14,8 +14,7 @@ export const services = [
   {
     id: "small-group", name: "Small Group PT", when: "In a small group",
     line: "Train with others, push each other and enjoy the process.",
-    // The unit (per person, per session) has not been confirmed, so none is shown.
-    price: "£20", unit: "", includes: ["Small groups of 3–4 people", ...support],
+    price: "£20", unit: "per person, per session", includes: ["Small groups of 3–4 people", ...support],
   },
   {
     id: "online", name: "Online Coaching", when: "From anywhere",

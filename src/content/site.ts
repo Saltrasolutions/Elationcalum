@@ -2,7 +2,7 @@
 export const site = {
   brand: "ELATIONCAL",
   name: "Calum McNeill",
-  descriptor: "CALUM McNEILL | PERSONAL TRAINING",
+  descriptor: "CALUM MCNEILL | PERSONAL TRAINING",
   phoneDisplay: "07833 993923",
   phoneHref: "tel:+447833993923",
   email: "cmcoaching25@gmail.com",

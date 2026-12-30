@@ -63,7 +63,7 @@ export function Goals() {
           </div>
         </article>
         <article className="flex flex-col lg:col-span-5 lg:pt-[13vw]">
-          <h3 className="display d-xl font-light lg:text-[clamp(68px,9.4vw,180px)]">General fitness</h3>
+          <h3 className="display d-xl lg:text-[clamp(68px,9.4vw,180px)]">General fitness</h3>
           <p className="lead mt-6 max-w-[34ch] text-mute">Improve your health, confidence, fitness and everyday capabilities.</p>
           <div className="photo relative mt-9 aspect-[4/3] max-lg:-order-1 max-lg:-mx-[max(22px,4vw)] max-lg:mb-8 max-lg:mt-0"><Image src={team} alt="Calum with a group of seven people on the gym floor at Elation" fill sizes="(min-width:1024px) 36vw, 100vw" className="object-cover" /></div>
         </article>

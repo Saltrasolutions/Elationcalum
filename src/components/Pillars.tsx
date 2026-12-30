@@ -2,7 +2,7 @@ const pillars = [
   ["Strength", "Get stronger than you were."],
   ["Endurance", "Keep going for longer."],
   ["Performance", "Train for the event."],
-  ["Confidence", "See what you can do."],
+  ["Confidence", "Believe in what you can do."],
 ];
 
 export function Pillars() {

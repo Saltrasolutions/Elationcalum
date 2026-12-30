@@ -8,7 +8,7 @@ export function Profile() {
   return (
     <section aria-labelledby="calum" className="overflow-hidden bg-coal pb-20 pt-16 lg:pb-36 lg:pt-28">
       <div className="wrap">
-        <h2 id="calum" className="display relative z-10 !normal-case whitespace-nowrap text-[18.2vw] !leading-[.8] lg:text-[min(18.7vw,330px)]">CALUM McNEILL</h2>
+        <h2 id="calum" className="display relative z-10 !normal-case whitespace-nowrap text-[18.2vw] !leading-[.8] lg:text-[min(18.7vw,330px)]">CALUM MCNEILL</h2>
         <div className="grid gap-x-[5vw] gap-y-10 lg:grid-cols-12">
           <div className="photo relative mt-5 aspect-[4/5] lg:order-2 lg:col-span-6 lg:mt-[3vw]"><Image src={portrait} alt="Calum McNeill, arms folded, on the gym floor at Elation Fitness Training" fill sizes="(min-width:1024px) 46vw, 88vw" className="object-cover object-bottom" /></div>
           <div className="flex flex-col justify-between gap-12 lg:col-span-6 lg:pt-[3vw]">

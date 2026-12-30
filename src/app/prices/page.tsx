@@ -43,7 +43,7 @@ export default function Prices() {
           ))}
         </ul>
         <div className="wrap flex flex-wrap items-center gap-x-4 py-8">
-          <p>Interested in classes, bootcamps or sports-specific training?</p>
+          <p>Interested in classes or sports-specific training?</p>
           <Link href="/contact#enquire" className="link">Ask Calum for details</Link>
         </div>
       </section>

@@ -46,8 +46,8 @@ export default function Home() {
       </section>
       <Goals />
       <Profile />
-      <Taster title="Your first session is on me." text="Not sure if personal training is right for you? Come in, meet Calum and experience a free 45-minute session at Elation." cta="Book your free session" />
       <Testimonials items={testimonials} />
+      <Taster title="Your first session is on me." text="Not sure if personal training is right for you? Come in, meet Calum and experience a free 45-minute session at Elation." cta="Book your free session" />
       <InstagramLink />
       <Closing film />
     </>

@@ -6,7 +6,7 @@ import { Taster } from "@/components/Taster";
 
 export const metadata: Metadata = {
   title: "Personal training prices in Glasgow",
-  description: "1-to-1 coaching from Calum McNeill is £35 per hour, 2-to-1 is £25 per hour, small group PT is £20 per person, per session, and online coaching is £99. Paid in 4-week blocks.",
+  description: "1-to-1 coaching from Calum McNeill is £35 per hour, 2-to-1 is £25 per person, per hour, small group PT is £20 per person, per session, and online coaching is £99 per 4-week block.",
   alternates: { canonical: "/prices" },
 };
 
@@ -27,12 +27,12 @@ export default function Prices() {
               <div className="wrap grid gap-x-[3vw] gap-y-7 py-12 lg:grid-cols-12 lg:items-center lg:py-14">
                 <div className="flex items-end justify-between gap-5 lg:contents">
                   <p className="display text-[clamp(112px,15vw,270px)] font-black !leading-[.74] lg:col-span-4">{s.price}</p>
-                  <p className="text-right leading-snug lg:hidden">{s.unit && <span className="block font-semibold">{s.unit}</span>}Paid in 4-week blocks</p>
+                  <p className="text-right leading-snug lg:hidden"><span className="block font-semibold">{s.unit}</span>{s.billing}</p>
                 </div>
                 <div className="lg:col-span-4">
                   <h2 className="display d-lg lg:text-[clamp(54px,5vw,92px)]">{s.name}</h2>
                   <p className="mt-3 text-mute">{s.line}</p>
-                  <p className="mt-5 max-lg:hidden">{s.unit && <><span className="font-semibold">{s.unit}</span><br /></>}Paid in 4-week blocks</p>
+                  <p className="mt-5 max-lg:hidden"><span className="block font-semibold">{s.unit}</span>{s.billing}</p>
                 </div>
                 <div className="lg:col-span-4">
                   <ul className="space-y-2 leading-snug">{s.includes.map((x) => <li key={x} className="flex gap-3"><Check size={20} strokeWidth={2.2} className="mt-px shrink-0 text-electric" aria-hidden />{x}</li>)}</ul>

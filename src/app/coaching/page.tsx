@@ -43,7 +43,7 @@ export default function Coaching() {
                   <p className="lead font-semibold text-electric">{s.when}</p>
                   <p className="say mt-3 max-w-[22ch]">{s.line}</p>
                   {s.id === "online" && <p className="lead mt-6 max-w-[40ch] text-mute"><span className="font-semibold text-white">Event preparation:</span> {onlinePrep}.</p>}
-                  <p className="mt-10 flex flex-wrap items-end gap-x-5 gap-y-2"><span className="display d-lg !leading-[.76]">{s.price}</span><span className="leading-snug">{s.unit && <span className="block font-semibold">{s.unit}</span>}<span className="text-mute">Paid in 4-week blocks</span></span></p>
+                  <p className="mt-10 flex flex-wrap items-end gap-x-5 gap-y-2"><span className="display d-lg !leading-[.76]">{s.price}</span><span className="leading-snug"><span className="block font-semibold">{s.unit}</span>{s.billing && <span className="text-mute">{s.billing}</span>}</span></p>
                   <Link href={enquire(s.id)} className="btn btn-blue mt-9 max-lg:hidden">Enquire about this coaching<ArrowRight size={19} aria-hidden /></Link>
                 </div>
                 <ul className={`lg:col-span-6 ${i % 2 ? "lg:order-1" : ""}`}>
